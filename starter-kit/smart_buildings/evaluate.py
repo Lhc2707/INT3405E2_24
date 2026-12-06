@@ -15,7 +15,7 @@ with SimulationTracker, and saves results under ``smart_buildings/results``.
 """
 
 from __future__ import annotations
-
+from my_policy import OptimizedHeatBalancePolicy
 import argparse
 import glob
 import json
@@ -89,13 +89,12 @@ from smart_buildings.smart_control.utils.scenario_generator import (
 #
 # There is no learned baseline, and no policy here requires torch.
 POLICY_MAP: dict[str, type[Any]] = {
+    "my_policy": OptimizedHeatBalancePolicy,
     "transfer": TransferPolicy,
-    # The baseline set.
     "bang_bang": BangBangPolicy,
     "fixed_setpoint": FixedSetpointPolicy,
     "pid": PIDPolicy,
     "pid_water": PIDWaterResetPolicy,
-    # Runnable reference, not part of the baseline set.
     "all_off": AllOffPolicy,
 }
 
