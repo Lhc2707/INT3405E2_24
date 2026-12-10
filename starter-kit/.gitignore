@@ -39,3 +39,8 @@ smart_buildings/test_buildings/
 smart_buildings/test_scenarios/
 **/holdout*/
 **/test_set*/
+
+# Generated residual-model data and weights
+/train_residuals.npz
+/val_residuals.npz
+/residual_mlp_weights.npz

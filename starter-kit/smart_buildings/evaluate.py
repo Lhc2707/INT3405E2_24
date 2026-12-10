@@ -16,6 +16,8 @@ with SimulationTracker, and saves results under ``smart_buildings/results``.
 
 from __future__ import annotations
 from my_policy import OptimizedHeatBalancePolicy
+from hybrid_policy import HybridHeatBalancePolicy
+from collect_residuals import ResidualCollectorPolicy
 import argparse
 import glob
 import json
@@ -89,6 +91,8 @@ from smart_buildings.smart_control.utils.scenario_generator import (
 #
 # There is no learned baseline, and no policy here requires torch.
 POLICY_MAP: dict[str, type[Any]] = {
+    "collector": ResidualCollectorPolicy,
+    "hybrid": HybridHeatBalancePolicy,
     "my_policy": OptimizedHeatBalancePolicy,
     "transfer": TransferPolicy,
     "bang_bang": BangBangPolicy,
@@ -841,6 +845,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Plot floor plan and zone map for the first scenario and exit",
     )
+    parser.add_argument(
+    "--save-residuals",
+    type=Path,
+    default=None,
+    help="Đường dẫn lưu file .npz phần dư nhiệt (ví dụ: train_residuals.npz)",
+    )
     return parser
 
 
@@ -882,6 +892,9 @@ def main(argv: Sequence[str] | None = None) -> None:
         print(f"\n{scenario_name}:")
         for policy, summary in summaries.items():
             print(f"  {policy:12s}: reward={summary['total_reward']:8.2f}")
+
+    if args.save_residuals is not None:
+        ResidualCollectorPolicy.save_global(str(args.save_residuals))
 
     print(f"\nAll results saved to: {args.results_dir}")
 
