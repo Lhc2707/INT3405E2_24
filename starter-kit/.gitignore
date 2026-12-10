@@ -5,6 +5,7 @@ __pycache__/
 .eggs/
 build/
 dist/
+starter-kit/.venv/
 .venv/
 venv/
 env/
