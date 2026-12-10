@@ -1,0 +1,806 @@
+{
+  "v2": [
+    {
+      "policy": "v2",
+      "scenario": "building_train_1/atlanta_2",
+      "steps": 8640,
+      "nz": 39,
+      "na": 4,
+      "elapsed_s": 1028.9519126415253,
+      "total_reward": -22.234145926230667,
+      "total_loss": 22.234145926230667,
+      "max_step_prod_loss": 0.03609155192971229,
+      "guarded_steps": 0,
+      "policy_diag": {
+        "v2_arrivals_seen": 1468,
+        "v2_arrivals_credited": 0,
+        "v2_departures_seen": 1288,
+        "v2_departures_credited": 863,
+        "v2_released_zone_steps": 9106,
+        "v2_night_flush_ahu_steps": 196,
+        "v2_ahu_on_steps": 13279,
+        "v2_ahu_off_steps": 21281,
+        "v2_shortfall_k": 1.0899428395134123,
+        "occupancy_signature": 0.9600180508894585,
+        "occupancy_capacity": 2,
+        "expected_arrival_hour": 6.0,
+        "lead_scale": 0.8
+      },
+      "components": {
+        "prod_loss": 0.3100678971340755,
+        "elec_cost_loss": 7.112487998328433,
+        "fan_cost_loss": 2.9553443737981593,
+        "chiller_cost_loss": 4.097188624792732,
+        "pump_cost_loss": 0.05995499973751083,
+        "gas_cost_loss": 3.2509616568875694,
+        "carbon_total_loss": 11.560628351855277,
+        "carbon_elec_loss": 1.7118261989001586,
+        "carbon_gas_loss": 9.84880215295511,
+        "fan_total_loss": 3.6612166588664143,
+        "chiller_total_loss": 5.089068101602336,
+        "pump_total_loss": 0.07402943675980674,
+        "gas_total_loss": 13.099763809842603
+      },
+      "kwh": {
+        "fan": 535.968009728751,
+        "chiller": 736.8833757522259,
+        "pump": 11.076050790824794,
+        "gas": 4060.7883060817776,
+        "tank_loss": 117.27276660944966
+      },
+      "windows": {
+        "1_morning_precond": {
+          "steps": 792,
+          "loss": 2.7367148073717544,
+          "prod": 0.1616787124425173,
+          "elec": 0.14764520660012934,
+          "gas": 2.4273908722492776
+        },
+        "2_work_occupied": {
+          "steps": 1806,
+          "loss": 12.690232572887908,
+          "prod": 0.13463522102902079,
+          "elec": 3.8384758938138472,
+          "gas": 8.717121462631432
+        },
+        "3_work_leaving_or_empty": {
+          "steps": 1470,
+          "loss": 6.63408885122044,
+          "prod": 0.01375396366253767,
+          "elec": 4.725747237709768,
+          "gas": 1.8945876401631596
+        },
+        "4_off_hours_weekend": {
+          "steps": 4572,
+          "loss": 0.1731096947505648,
+          "prod": 0.0,
+          "elec": 0.11244585910482532,
+          "gas": 0.060663834798770404
+        }
+      },
+      "simultaneous_cr": {
+        "steps": 111,
+        "ahu_steps": 159,
+        "chiller_kwh": 4.570066489111132,
+        "reheat_kwh": 194.42984366390147,
+        "reward_loss": 0.6729740959505316
+      },
+      "sense": {
+        "workdays": 21,
+        "released_days": 21,
+        "final_samples": 221,
+        "arrivals_seen": 1468,
+        "arrivals_credited": 0,
+        "departures_seen": 1288,
+        "departures_credited": 863,
+        "released_zone_steps_actual": 9106,
+        "potential_empty_after_leave": 25809,
+        "potential_empty_pm": 26599,
+        "total_work_zone_steps": 127764
+      },
+      "hot_water_boost": {
+        "activations": 0,
+        "steps": 9,
+        "gas_kwh": 249.64205729166665,
+        "gas_pct": 6.147625497191807,
+        "reward_loss": 0.8297595539683382
+      },
+      "night_flush_ahu_steps": 196
+    },
+    {
+      "policy": "v2",
+      "scenario": "building_train_2/denver_8",
+      "steps": 8640,
+      "nz": 85,
+      "na": 9,
+      "elapsed_s": 1764.2332801818848,
+      "total_reward": -30.437444306628095,
+      "total_loss": 30.437444306628095,
+      "max_step_prod_loss": 0.07000732272863387,
+      "guarded_steps": 0,
+      "policy_diag": {
+        "v2_arrivals_seen": 2902,
+        "v2_arrivals_credited": 0,
+        "v2_departures_seen": 2539,
+        "v2_departures_credited": 593,
+        "v2_released_zone_steps": 3482,
+        "v2_night_flush_ahu_steps": 0,
+        "v2_ahu_on_steps": 28011,
+        "v2_ahu_off_steps": 49749,
+        "v2_shortfall_k": 7926.596276031805,
+        "occupancy_signature": 1.1610539885806022,
+        "occupancy_capacity": 2,
+        "expected_arrival_hour": 6.0,
+        "lead_scale": 0.9653814781199994
+      },
+      "components": {
+        "prod_loss": 0.6399731340359003,
+        "elec_cost_loss": 2.7077994895014745,
+        "fan_cost_loss": 2.2297680368425508,
+        "chiller_cost_loss": 0.31738632038733455,
+        "pump_cost_loss": 0.16064513227158453,
+        "gas_cost_loss": 6.827274419450287,
+        "carbon_total_loss": 20.262397228767096,
+        "carbon_elec_loss": 0.6520073476585988,
+        "carbon_gas_loss": 19.610389881108517,
+        "fan_total_loss": 2.7662320022344797,
+        "chiller_total_loss": 0.39536906817200534,
+        "pump_total_loss": 0.1982057667535842,
+        "gas_total_loss": 26.43766430055883
+      },
+      "kwh": {
+        "fan": 922.2673941548658,
+        "chiller": 129.73632535887694,
+        "pump": 68.55248924639847,
+        "gas": 18106.048562790693,
+        "tank_loss": 181.20386422562308
+      },
+      "windows": {
+        "1_morning_precond": {
+          "steps": 792,
+          "loss": 9.169781442516978,
+          "prod": 0.2748444700380787,
+          "elec": 0.39486769326156573,
+          "gas": 8.500069273391215
+        },
+        "2_work_occupied": {
+          "steps": 1634,
+          "loss": 16.814799321175087,
+          "prod": 0.24500367586756214,
+          "elec": 1.7530014720303901,
+          "gas": 14.816794143250178
+        },
+        "3_work_leaving_or_empty": {
+          "steps": 1642,
+          "loss": 4.441162655741209,
+          "prod": 0.1201249881302602,
+          "elec": 1.2119376718681139,
+          "gas": 3.1090999967379678
+        },
+        "4_off_hours_weekend": {
+          "steps": 4572,
+          "loss": 0.011700887194820098,
+          "prod": 0.0,
+          "elec": 0.0,
+          "gas": 0.01170088717949101
+        }
+      },
+      "simultaneous_cr": {
+        "steps": 481,
+        "ahu_steps": 909,
+        "chiller_kwh": 9.887614144631964,
+        "reheat_kwh": 1516.5014574944416,
+        "reward_loss": 2.2737006585711814
+      },
+      "sense": {
+        "workdays": 19,
+        "released_days": 15,
+        "final_samples": 18,
+        "arrivals_seen": 2902,
+        "arrivals_credited": 0,
+        "departures_seen": 2539,
+        "departures_credited": 593,
+        "released_zone_steps_actual": 3482,
+        "potential_empty_after_leave": 52243,
+        "potential_empty_pm": 65989,
+        "total_work_zone_steps": 278460
+      },
+      "hot_water_boost": {
+        "activations": 0,
+        "steps": 288,
+        "gas_kwh": 8534.233408854172,
+        "gas_pct": 47.13470959308411,
+        "reward_loss": 12.608379803936792
+      },
+      "night_flush_ahu_steps": 0
+    },
+    {
+      "policy": "v2",
+      "scenario": "building_train_8/fairbanks_8",
+      "steps": 8640,
+      "nz": 30,
+      "na": 3,
+      "elapsed_s": 609.9642024040222,
+      "total_reward": -175.93379144561914,
+      "total_loss": 175.93379144561914,
+      "max_step_prod_loss": 0.048576048016548155,
+      "guarded_steps": 0,
+      "policy_diag": {
+        "v2_arrivals_seen": 1084,
+        "v2_arrivals_credited": 0,
+        "v2_departures_seen": 940,
+        "v2_departures_credited": 195,
+        "v2_released_zone_steps": 1270,
+        "v2_night_flush_ahu_steps": 0,
+        "v2_ahu_on_steps": 10809,
+        "v2_ahu_off_steps": 15111,
+        "v2_shortfall_k": 364326.80669723067,
+        "occupancy_signature": 1.3010206458944396,
+        "occupancy_capacity": 2,
+        "expected_arrival_hour": 6.0,
+        "lead_scale": 2.25
+      },
+      "components": {
+        "prod_loss": 1.3555084823019177,
+        "elec_cost_loss": 5.256889754065034,
+        "fan_cost_loss": 4.2025669584845975,
+        "chiller_cost_loss": 0.00642770785217192,
+        "pump_cost_loss": 1.047895087728278,
+        "gas_cost_loss": 41.84266117886308,
+        "carbon_total_loss": 127.47873190581521,
+        "carbon_elec_loss": 1.218810048395916,
+        "carbon_gas_loss": 126.25992185741958,
+        "fan_total_loss": 5.177859184144289,
+        "chiller_total_loss": 0.007878055813124386,
+        "pump_total_loss": 1.2899625625035425,
+        "gas_total_loss": 168.10258303628208
+      },
+      "kwh": {
+        "fan": 579.8272065938329,
+        "chiller": 0.8958381317928436,
+        "pump": 145.31041724324214,
+        "gas": 38921.47021994192,
+        "tank_loss": 262.06834564437696
+      },
+      "windows": {
+        "1_morning_precond": {
+          "steps": 792,
+          "loss": 58.500409590087656,
+          "prod": 0.06378936781547964,
+          "elec": 2.126727043362871,
+          "gas": 56.30989311558362
+        },
+        "2_work_occupied": {
+          "steps": 1724,
+          "loss": 84.37862703762949,
+          "prod": 0.9697680880604027,
+          "elec": 3.1980001775336135,
+          "gas": 80.21085874789419
+        },
+        "3_work_leaving_or_empty": {
+          "steps": 1552,
+          "loss": 32.92017206607852,
+          "prod": 0.32195102642603474,
+          "elec": 1.1509725815644725,
+          "gas": 31.447248420797635
+        },
+        "4_off_hours_weekend": {
+          "steps": 4572,
+          "loss": 0.1345827518234728,
+          "prod": 0.0,
+          "elec": 0.0,
+          "gas": 0.13458275200681577
+        }
+      },
+      "simultaneous_cr": {
+        "steps": 53,
+        "ahu_steps": 94,
+        "chiller_kwh": 0.8879990269246448,
+        "reheat_kwh": 643.8332996909289,
+        "reward_loss": 2.8218452685199082
+      },
+      "sense": {
+        "workdays": 20,
+        "released_days": 8,
+        "final_samples": 33,
+        "arrivals_seen": 1084,
+        "arrivals_credited": 0,
+        "departures_seen": 940,
+        "departures_credited": 195,
+        "released_zone_steps_actual": 1270,
+        "potential_empty_after_leave": 19083,
+        "potential_empty_pm": 21454,
+        "total_work_zone_steps": 98280
+      },
+      "hot_water_boost": {
+        "activations": 0,
+        "steps": 648,
+        "gas_kwh": 19206.483916666675,
+        "gas_pct": 49.346758506635204,
+        "reward_loss": 84.05694745581373
+      },
+      "night_flush_ahu_steps": 0
+    },
+    {
+      "policy": "v2",
+      "scenario": "building_train_4/phoenix_8",
+      "steps": 8640,
+      "nz": 54,
+      "na": 6,
+      "elapsed_s": 1348.1787297725677,
+      "total_reward": -9.723636141199677,
+      "total_loss": 9.723636141199677,
+      "max_step_prod_loss": 0.03542358353734016,
+      "guarded_steps": 0,
+      "policy_diag": {
+        "v2_arrivals_seen": 981,
+        "v2_arrivals_credited": 0,
+        "v2_departures_seen": 845,
+        "v2_departures_credited": 401,
+        "v2_released_zone_steps": 17734,
+        "v2_night_flush_ahu_steps": 10,
+        "v2_ahu_on_steps": 19148,
+        "v2_ahu_off_steps": 32692,
+        "v2_shortfall_k": 5.899043729769062,
+        "occupancy_signature": 0.9489810315411062,
+        "occupancy_capacity": 1,
+        "expected_arrival_hour": 6.0,
+        "lead_scale": 0.8
+      },
+      "components": {
+        "prod_loss": 0.20341185319232102,
+        "elec_cost_loss": 4.524037510412063,
+        "fan_cost_loss": 2.9325881729520678,
+        "chiller_cost_loss": 1.5756120499322326,
+        "pump_cost_loss": 0.015837287527757052,
+        "gas_cost_loss": 1.0412223400921468,
+        "carbon_total_loss": 3.954964434475691,
+        "carbon_elec_loss": 1.1166668326160694,
+        "carbon_gas_loss": 2.8382976018596096,
+        "fan_total_loss": 3.6547621313642646,
+        "chiller_total_loss": 1.9663174558152108,
+        "pump_total_loss": 0.019624755848657086,
+        "gas_total_loss": 3.8795199419517634
+      },
+      "kwh": {
+        "fan": 815.0678082249952,
+        "chiller": 432.4747227839473,
+        "pump": 4.608465890637303,
+        "gas": 1748.319272355881,
+        "tank_loss": 117.44274789137813
+      },
+      "windows": {
+        "1_morning_precond": {
+          "steps": 792,
+          "loss": 1.2774211683590693,
+          "prod": 0.058963622851297255,
+          "elec": 0.06519344558774348,
+          "gas": 1.153264097442783
+        },
+        "2_work_occupied": {
+          "steps": 1729,
+          "loss": 5.17174909656751,
+          "prod": 0.14152538866985362,
+          "elec": 2.3646389356937,
+          "gas": 2.665584768443124
+        },
+        "3_work_leaving_or_empty": {
+          "steps": 1547,
+          "loss": 3.2490111880470067,
+          "prod": 0.002922841671170317,
+          "elec": 3.204787340345792,
+          "gas": 0.041301009289344916
+        },
+        "4_off_hours_weekend": {
+          "steps": 4572,
+          "loss": 0.025454688226091093,
+          "prod": 0.0,
+          "elec": 0.006084621400892575,
+          "gas": 0.019370066776512068
+        }
+      },
+      "simultaneous_cr": {
+        "steps": 227,
+        "ahu_steps": 299,
+        "chiller_kwh": 1.3041729221557417,
+        "reheat_kwh": 77.99715495678029,
+        "reward_loss": 0.1808307851268927
+      },
+      "sense": {
+        "workdays": 20,
+        "released_days": 20,
+        "final_samples": 144,
+        "arrivals_seen": 981,
+        "arrivals_credited": 0,
+        "departures_seen": 845,
+        "departures_credited": 401,
+        "released_zone_steps_actual": 17734,
+        "potential_empty_after_leave": 42009,
+        "potential_empty_pm": 52997,
+        "total_work_zone_steps": 176904
+      },
+      "hot_water_boost": {
+        "activations": 0,
+        "steps": 0,
+        "gas_kwh": 0.0,
+        "gas_pct": 0.0,
+        "reward_loss": 0.0
+      },
+      "night_flush_ahu_steps": 10
+    }
+  ],
+  "v1": [
+    {
+      "scenario": "building_train_1/atlanta_2",
+      "nz": 39,
+      "na": 4,
+      "elapsed_s": 1255.3040602207184,
+      "total_reward": -22.58380430415582,
+      "total_loss": 22.58380430415582,
+      "components": {
+        "prod_loss": 0.11697764327256546,
+        "elec_cost_loss": 7.360342626376552,
+        "fan_cost_loss": 2.922267512369598,
+        "chiller_cost_loss": 4.3902347389161385,
+        "pump_cost_loss": 0.04784037509081563,
+        "gas_cost_loss": 3.311308955614338,
+        "carbon_total_loss": 11.795175059852378,
+        "carbon_elec_loss": 1.7723134794307005,
+        "carbon_gas_loss": 10.022861580421704,
+        "fan_total_loss": 3.6212686010536492,
+        "chiller_total_loss": 5.452364746402728,
+        "pump_total_loss": 0.05902275835089419,
+        "gas_total_loss": 13.334170536035986
+      },
+      "kwh": {
+        "fan": 529.0694025217695,
+        "chiller": 789.7332024659569,
+        "pump": 8.890615359010562,
+        "gas": 4125.575005374618,
+        "tank_loss": 118.4609682763992
+      },
+      "windows": {
+        "1_morning_precond": {
+          "steps": 792,
+          "loss": 2.9877065189175482,
+          "prod": 0.015992919635027646,
+          "elec": 0.1298112411115064,
+          "gas": 2.8419023432599215
+        },
+        "2_work_occupied": {
+          "steps": 1806,
+          "loss": 12.652547290555958,
+          "prod": 0.07972039778542803,
+          "elec": 4.041016324339921,
+          "gas": 8.531810567147167
+        },
+        "3_work_leaving_or_empty": {
+          "steps": 1470,
+          "loss": 6.882961458410136,
+          "prod": 0.02126432585210977,
+          "elec": 4.961828540355837,
+          "gas": 1.899868589335621
+        },
+        "4_off_hours_weekend": {
+          "steps": 4572,
+          "loss": 0.0605890362721766,
+          "prod": 0.0,
+          "elec": 0.0,
+          "gas": 0.06058903629331131
+        }
+      },
+      "simultaneous_cr": {
+        "steps": 108,
+        "ahu_steps": 156,
+        "chiller_kwh": 3.322131978944426,
+        "reheat_kwh": 163.215940046155,
+        "reward_loss": 0.5602802340235395
+      },
+      "sense": {
+        "workdays": 21,
+        "day_off_days": 0,
+        "low_sample_days": 0,
+        "released_days": 20,
+        "final_samples": 384,
+        "departures_seen": 1288,
+        "departures_credited": 705,
+        "released_zone_steps_actual": 6467,
+        "potential_empty_after_leave": 25809,
+        "potential_empty_pm": 26599,
+        "total_work_zone_steps": 127764
+      },
+      "hot_water_boost": {
+        "activations": 19,
+        "steps": 157,
+        "gas_kwh": 2034.40850390625,
+        "gas_pct": 49.31212015915143,
+        "reward_loss": 6.6562028207599715
+      },
+      "night_flush": {
+        "high_cool_days": 10,
+        "steps_all_off": 5008,
+        "steps_before_hot_day": 1331,
+        "mean_delta_k_hot": 7.835969443275296
+      }
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "nz": 85,
+      "na": 9,
+      "elapsed_s": 1568.8536086082458,
+      "total_reward": -30.70553767122874,
+      "total_loss": 30.70553767122874,
+      "components": {
+        "prod_loss": 0.17304499357092604,
+        "elec_cost_loss": 2.7310508030572476,
+        "fan_cost_loss": 2.2584429395450476,
+        "chiller_cost_loss": 0.3075270693630558,
+        "pump_cost_loss": 0.16508079414914198,
+        "gas_cost_loss": 7.0192209721087435,
+        "carbon_total_loss": 20.782220906298114,
+        "carbon_elec_loss": 0.6570882643545088,
+        "carbon_gas_loss": 20.125132641943566,
+        "fan_total_loss": 2.8015251175295304,
+        "chiller_total_loss": 0.3830699595465922,
+        "pump_total_loss": 0.20354399033563553,
+        "gas_total_loss": 27.144353614052296
+      },
+      "kwh": {
+        "fan": 934.6971921284991,
+        "chiller": 125.69928443166889,
+        "pump": 70.74697024657576,
+        "gas": 18566.947688731056,
+        "tank_loss": 191.08168562666546
+      },
+      "windows": {
+        "1_morning_precond": {
+          "steps": 792,
+          "loss": 9.95931796617515,
+          "prod": 0.07462524622678757,
+          "elec": 0.4604998055276906,
+          "gas": 9.424192920932702
+        },
+        "2_work_occupied": {
+          "steps": 1634,
+          "loss": 16.12383593642153,
+          "prod": 0.06344251386655063,
+          "elec": 1.7038678405250465,
+          "gas": 14.35652557985381
+        },
+        "3_work_leaving_or_empty": {
+          "steps": 1642,
+          "loss": 4.610682881437242,
+          "prod": 0.03497723347758777,
+          "elec": 1.2237714213590227,
+          "gas": 3.3519342260863203
+        },
+        "4_off_hours_weekend": {
+          "steps": 4572,
+          "loss": 0.011700887194820098,
+          "prod": 0.0,
+          "elec": 0.0,
+          "gas": 0.01170088717949101
+        }
+      },
+      "simultaneous_cr": {
+        "steps": 439,
+        "ahu_steps": 854,
+        "chiller_kwh": 9.47308393749756,
+        "reheat_kwh": 1491.844332715266,
+        "reward_loss": 2.23845915853981
+      },
+      "sense": {
+        "workdays": 19,
+        "day_off_days": 0,
+        "low_sample_days": 0,
+        "released_days": 18,
+        "final_samples": 71,
+        "departures_seen": 2539,
+        "departures_credited": 750,
+        "released_zone_steps_actual": 4803,
+        "potential_empty_after_leave": 52243,
+        "potential_empty_pm": 65989,
+        "total_work_zone_steps": 278460
+      },
+      "hot_water_boost": {
+        "activations": 212,
+        "steps": 656,
+        "gas_kwh": 12995.540964518228,
+        "gas_pct": 69.99287757139363,
+        "reward_loss": 19.138244782758505
+      },
+      "night_flush": {
+        "high_cool_days": 3,
+        "steps_all_off": 5255,
+        "steps_before_hot_day": 397,
+        "mean_delta_k_hot": 13.823696703746384
+      }
+    },
+    {
+      "scenario": "building_train_8/fairbanks_8",
+      "nz": 30,
+      "na": 3,
+      "elapsed_s": 991.1274065971375,
+      "total_reward": -176.92419587666154,
+      "total_loss": 176.92419587666154,
+      "components": {
+        "prod_loss": 1.3148147846491476,
+        "elec_cost_loss": 5.39453364425294,
+        "fan_cost_loss": 4.352393233080341,
+        "chiller_cost_loss": 0.010685000428134821,
+        "pump_cost_loss": 1.0314554107444625,
+        "gas_cost_loss": 42.070056262284965,
+        "carbon_total_loss": 128.14479106946092,
+        "carbon_elec_loss": 1.2491286713447758,
+        "carbon_gas_loss": 126.89566239811572,
+        "fan_total_loss": 5.361517226834527,
+        "chiller_total_loss": 0.013098109040354465,
+        "pump_total_loss": 1.2690469797228219,
+        "gas_total_loss": 168.96571866040023
+      },
+      "kwh": {
+        "fan": 600.9629182586673,
+        "chiller": 1.4983499322539813,
+        "pump": 143.27584730223808,
+        "gas": 39109.659600272986,
+        "tank_loss": 268.65837857571216
+      },
+      "windows": {
+        "1_morning_precond": {
+          "steps": 792,
+          "loss": 59.32367576436809,
+          "prod": 0.0,
+          "elec": 2.302469496998159,
+          "gas": 57.02120626138829
+        },
+        "2_work_occupied": {
+          "steps": 1724,
+          "loss": 83.77849400229752,
+          "prod": 0.7364819680795395,
+          "elec": 3.1827473835851277,
+          "gas": 79.85926455076395
+        },
+        "3_work_leaving_or_empty": {
+          "steps": 1552,
+          "loss": 33.69552727788687,
+          "prod": 0.5783328165696057,
+          "elec": 1.1584454350144333,
+          "gas": 31.958749015999054
+        },
+        "4_off_hours_weekend": {
+          "steps": 4572,
+          "loss": 0.1264988321090641,
+          "prod": 0.0,
+          "elec": 0.0,
+          "gas": 0.12649883224942915
+        }
+      },
+      "simultaneous_cr": {
+        "steps": 49,
+        "ahu_steps": 91,
+        "chiller_kwh": 1.4856219008628917,
+        "reheat_kwh": 719.2387213152944,
+        "reward_loss": 3.1634711488934033
+      },
+      "sense": {
+        "workdays": 20,
+        "day_off_days": 0,
+        "low_sample_days": 0,
+        "released_days": 15,
+        "final_samples": 128,
+        "departures_seen": 940,
+        "departures_credited": 245,
+        "released_zone_steps_actual": 1210,
+        "potential_empty_after_leave": 19083,
+        "potential_empty_pm": 21454,
+        "total_work_zone_steps": 98280
+      },
+      "hot_water_boost": {
+        "activations": 474,
+        "steps": 979,
+        "gas_kwh": 23621.835175781267,
+        "gas_pct": 60.398979222044645,
+        "reward_loss": 103.20257878844969
+      },
+      "night_flush": {
+        "high_cool_days": 0,
+        "steps_all_off": 5364,
+        "steps_before_hot_day": 0,
+        "mean_delta_k_hot": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "nz": 54,
+      "na": 6,
+      "elapsed_s": 1396.923977136612,
+      "total_reward": -9.763118369723998,
+      "total_loss": 9.763118369723998,
+      "components": {
+        "prod_loss": 0.0392482930295273,
+        "elec_cost_loss": 4.541907627484939,
+        "fan_cost_loss": 2.937185213059211,
+        "chiller_cost_loss": 1.5927102489203817,
+        "pump_cost_loss": 0.012012165505340766,
+        "gas_cost_loss": 1.0914263314154056,
+        "carbon_total_loss": 4.090536117668222,
+        "carbon_elec_loss": 1.1199087770379108,
+        "carbon_gas_loss": 2.9706273406303207,
+        "fan_total_loss": 3.6603119578883128,
+        "chiller_total_loss": 1.9866326891900647,
+        "pump_total_loss": 0.014871757444471376,
+        "gas_total_loss": 4.062053672045734
+      },
+      "kwh": {
+        "fan": 816.8253839925126,
+        "chiller": 436.782361648609,
+        "pump": 3.512299378844729,
+        "gas": 1825.8205115459855,
+        "tank_loss": 118.8960233300936
+      },
+      "windows": {
+        "1_morning_precond": {
+          "steps": 792,
+          "loss": 1.51776202801193,
+          "prod": 0.0,
+          "elec": 0.09573201356610879,
+          "gas": 1.4220300130795693
+        },
+        "2_work_occupied": {
+          "steps": 1729,
+          "loss": 4.918818543461384,
+          "prod": 0.039163256340020776,
+          "elec": 2.3102408370331156,
+          "gas": 2.569414450656631
+        },
+        "3_work_leaving_or_empty": {
+          "steps": 1547,
+          "loss": 3.3094117807922885,
+          "prod": 8.503668950652354e-05,
+          "elec": 3.2558435539236186,
+          "gas": 0.053483190897653195
+        },
+        "4_off_hours_weekend": {
+          "steps": 4572,
+          "loss": 0.017126017458394927,
+          "prod": 0.0,
+          "elec": 0.0,
+          "gas": 0.017126017411881092
+        }
+      },
+      "simultaneous_cr": {
+        "steps": 216,
+        "ahu_steps": 280,
+        "chiller_kwh": 1.204982371721025,
+        "reheat_kwh": 59.89336245218147,
+        "reward_loss": 0.1399546620855072
+      },
+      "sense": {
+        "workdays": 20,
+        "day_off_days": 0,
+        "low_sample_days": 1,
+        "released_days": 19,
+        "final_samples": 189,
+        "departures_seen": 845,
+        "departures_credited": 372,
+        "released_zone_steps_actual": 16701,
+        "potential_empty_after_leave": 42009,
+        "potential_empty_pm": 52997,
+        "total_work_zone_steps": 176904
+      },
+      "hot_water_boost": {
+        "activations": 11,
+        "steps": 83,
+        "gas_kwh": 772.0987646484375,
+        "gas_pct": 42.287769239413066,
+        "reward_loss": 1.731953901057377
+      },
+      "night_flush": {
+        "high_cool_days": 10,
+        "steps_all_off": 4828,
+        "steps_before_hot_day": 1336,
+        "mean_delta_k_hot": 9.268867475007356
+      }
+    }
+  ]
+}
