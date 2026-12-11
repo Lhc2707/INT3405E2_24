@@ -1,0 +1,27 @@
+{
+  "test_1_parity": {
+    "zero_init_max_diffs": {
+      "building_train_2/denver_8(C=0.0)": 0.0,
+      "building_train_5/singapore_4(C=125.0)": 0.0
+    },
+    "torch_numpy_diff": 1.4901161193847656e-07,
+    "b64_bytes": 87988
+  },
+  "test_2_latency_stress": {
+    "denver_8_ms_per_step": 1.3394,
+    "guarded_steps": 0
+  },
+  "test_3_gaming_mode_audit": {
+    "peak_total_ram_mb": 1594.6,
+    "peak_total_ram_gb": 1.557,
+    "main_priority": "IDLE_PRIORITY_CLASS",
+    "cpu_affinity": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "gpu_used_pct": 0,
+    "surviving_workers": 0
+  }
+}
