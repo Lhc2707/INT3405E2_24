@@ -1,0 +1,52 @@
+{
+  "update": 30,
+  "total_env_steps": 46080,
+  "eval_steps": 2880,
+  "v5_mean_kps": 0.012141091130242131,
+  "v4_core_mean_kps": 0.011937703640455963,
+  "delta_pct": 1.7037404840316432,
+  "guarded_steps": 0,
+  "improved": false,
+  "per_scenario": {
+    "building_train_1/atlanta_2": {
+      "v5": 0.0025752947460129386,
+      "v4_core": 0.0025414896417304236,
+      "guarded_steps": 0
+    },
+    "building_train_2/denver_8": {
+      "v5": 0.004009586683969247,
+      "v4_core": 0.003931156599113213,
+      "guarded_steps": 0
+    },
+    "building_train_8/fairbanks_8": {
+      "v5": 0.019949594834258733,
+      "v4_core": 0.01944835422727667,
+      "guarded_steps": 0
+    },
+    "building_train_4/phoenix_8": {
+      "v5": 0.0009600748117940662,
+      "v4_core": 0.0009201167475386758,
+      "guarded_steps": 0
+    },
+    "building_train_8/phoenix_4": {
+      "v5": 0.009319936304624814,
+      "v4_core": 0.00932876930896277,
+      "guarded_steps": 0
+    },
+    "building_train_1/fairbanks_1": {
+      "v5": 0.049841073640143604,
+      "v4_core": 0.048887197007732336,
+      "guarded_steps": 0
+    },
+    "building_train_5/singapore_4": {
+      "v5": 0.004988589766758701,
+      "v4_core": 0.004985088053379312,
+      "guarded_steps": 0
+    },
+    "building_train_7/atlanta_8": {
+      "v5": 0.005484578254374936,
+      "v4_core": 0.005459457537914305,
+      "guarded_steps": 0
+    }
+  }
+}
