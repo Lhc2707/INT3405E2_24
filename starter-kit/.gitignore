@@ -38,3 +38,6 @@ smart_buildings/test_buildings/
 smart_buildings/test_scenarios/
 **/holdout*/
 **/test_set*/
+
+checkpoints_v5*/
+*.pt
