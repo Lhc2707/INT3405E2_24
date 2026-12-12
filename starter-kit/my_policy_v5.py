@@ -509,7 +509,7 @@ class HybridV5Policy(BreakthroughV4Policy):
         ))
         cost_off = cost_off_heat + cost_off_cool
 
-        gone_group = self.released[group]
+        gone_group = ((self.released | self.single_zone_released)[group]) if self.enable_occ_gating else self.released[group]
         active_group = (~gone_group) if now else np.ones(group.size, dtype=bool)
         can_precool_from_off = False
         if (
@@ -542,13 +542,13 @@ class HybridV5Policy(BreakthroughV4Policy):
             nf = self._night_flush_plan(group, temp, load, mass, outside, max_flow, hour, day, now, soon, c_lo_real, c_hi_real)
             return nf if nf is not None else off
 
+        if cost_off <= 0.0 and not can_precool_from_off:
+            return off
+
         # Effective modulated OFF cost:
         # b_off > 0 discounts cost_off (encouraging AHU OFF to save 30% OA tax + fan fixed power);
         # b_off < 0 penalizes cost_off (encouraging AHU ON to pre-charge/pre-cool rooms).
         cost_off_eff = cost_off * math.exp(-1.15 * b_off) + max(0.0, -b_off) * 1400.0 - max(0.0, b_off) * 900.0
-
-        if cost_off_eff <= 0.0 and cost_off <= 0.0 and not can_precool_from_off:
-            return off
 
         weights = self.last_flow[group]
         back = float(np.sum(weights * temp) / max(np.sum(weights), 1e-9))
@@ -599,14 +599,27 @@ class HybridV5Policy(BreakthroughV4Policy):
 
         if cost_off_eff <= best_cost:
             if now and np.any(active_group):
-                viol_thresh = float(np.clip(self.OFF_NEGLECT_REAL_VIOL_K + 0.42 * b_off, 0.08, 0.68))
+                if self.enable_occ_gating:
+                    sparse_bldg = (count is not None) and (float(count) <= 0.35 * float(self.nz))
+                    likely_occ = active_group & (self.occ_est[group] >= 0.22)
+                    check_mask = likely_occ if (sparse_bldg and np.any(likely_occ)) else active_group
+                    base_viol_thresh = (
+                        self.OFF_NEGLECT_REAL_VIOL_K
+                        if np.any(likely_occ)
+                        else (0.34 if sparse_bldg else self.OFF_NEGLECT_REAL_VIOL_K)
+                    )
+                else:
+                    check_mask = active_group
+                    base_viol_thresh = self.OFF_NEGLECT_REAL_VIOL_K
+
+                viol_thresh = float(np.clip(base_viol_thresh + 0.42 * b_off, 0.08, 0.68))
                 max_real_viol_off = float(np.max(np.maximum(
-                    c_lo_real - floating[active_group],
-                    floating[active_group] - c_hi_real,
+                    c_lo_real - floating[check_mask],
+                    floating[check_mask] - c_hi_real,
                 )))
                 max_real_viol_on = float(np.max(np.maximum(
-                    c_lo_real - best_after[active_group],
-                    best_after[active_group] - c_hi_real,
+                    c_lo_real - best_after[check_mask],
+                    best_after[check_mask] - c_hi_real,
                 )))
                 if (
                     max_real_viol_off > viol_thresh
@@ -636,7 +649,8 @@ class HybridV5Policy(BreakthroughV4Policy):
             charge_h = self.ZERO_OA_MICRO_K * taper
             target_h = np.minimum(high - 0.50, low + charge_h)
             cooling_drift = floating < (temp - 0.005)
-            cand = active_group & cooling_drift & (floating < target_h)
+            occ_ok = (self.occ_est[group] >= 0.18) if self.enable_occ_gating else True
+            cand = active_group & occ_ok & cooling_drift & (floating < target_h)
             if np.any(cand):
                 hot = min(self.DISCHARGE_LIMIT, water)
                 discharge_cap = best_cond * np.maximum(hot - best_sup, 0.0)
@@ -814,6 +828,7 @@ class HybridV5Policy(BreakthroughV4Policy):
             low = low.copy()
             high = high.copy()
             w_comfort = w_comfort.copy()
+            gone_all = (self.released | self.single_zone_released) if self.enable_occ_gating else self.released
             for a, group in enumerate(self.members):
                 if not group.size:
                     continue
@@ -821,22 +836,35 @@ class HybridV5Policy(BreakthroughV4Policy):
                 u1 = _fine_curve(float(sa[a, 1]))
                 u3 = _fine_curve(float(sa[a, 3]))
                 if engaged and (abs(u0) > 1e-12 or abs(u1) > 1e-12):
-                    d_heat = (self.DELTA_HEAT_POS_K * u0) if u0 >= 0.0 else (self.DELTA_HEAT_NEG_K * u0)
-                    d_cool = (self.DELTA_COOL_POS_K * u1) if u1 >= 0.0 else (self.DELTA_COOL_NEG_K * u1)
-                    # Keep modulated targets within safe physical corridor and strictly ordered (`high >= low + 0.40 K`)
-                    lo_mod = np.clip(low[group] + d_heat, c_lo_real - 2.2, c_hi_real - 0.45)
-                    hi_mod = np.clip(high[group] + d_cool, c_lo_real + 0.45, c_hi_real + 2.2)
-                    mid_mod = 0.5 * (lo_mod + hi_mod)
-                    crossed = hi_mod < lo_mod + 0.40
-                    if np.any(crossed):
-                        lo_mod = np.where(crossed, mid_mod - 0.20, lo_mod)
-                        hi_mod = np.where(crossed, mid_mod + 0.20, hi_mod)
-                    low[group] = lo_mod
-                    high[group] = hi_mod
+                    mod_mask = (~gone_all[group]) if now else np.ones(group.size, dtype=bool)
+                    if np.any(mod_mask):
+                        d_heat = (self.DELTA_HEAT_POS_K * u0) if u0 >= 0.0 else (self.DELTA_HEAT_NEG_K * u0)
+                        d_cool = (self.DELTA_COOL_POS_K * u1) if u1 >= 0.0 else (self.DELTA_COOL_NEG_K * u1)
+                        lo_orig = low[group]
+                        hi_orig = high[group]
+                        lo_min = np.minimum(lo_orig, c_lo_real - 2.2)
+                        lo_max = np.maximum(lo_orig, c_hi_real - 0.45)
+                        hi_min = np.minimum(hi_orig, c_lo_real + 0.45)
+                        hi_max = np.maximum(hi_orig, c_hi_real + 2.2)
+                        lo_mod = np.clip(lo_orig + d_heat, lo_min, lo_max)
+                        hi_mod = np.clip(hi_orig + d_cool, hi_min, hi_max)
+                        min_gap = np.minimum(0.40, np.maximum(0.0, hi_orig - lo_orig))
+                        mid_mod = 0.5 * (lo_mod + hi_mod)
+                        crossed = hi_mod < lo_mod + min_gap
+                        if np.any(crossed):
+                            lo_mod = np.where(crossed, mid_mod - 0.5 * min_gap, lo_mod)
+                            hi_mod = np.where(crossed, mid_mod + 0.5 * min_gap, hi_mod)
+                        low[group] = np.where(mod_mask, lo_mod, lo_orig)
+                        high[group] = np.where(mod_mask, hi_mod, hi_orig)
 
                 if abs(u3) > 1e-12:
+                    w_orig = w_comfort[group]
                     w_mult = math.exp(self.COMFORT_W_LOG_LIM * u3)
-                    w_comfort[group] = np.clip(w_comfort[group] * w_mult, 120.0, 95000.0)
+                    w_comfort[group] = np.clip(
+                        w_orig * w_mult,
+                        np.minimum(w_orig, 120.0),
+                        np.maximum(w_orig, 95000.0),
+                    )
 
         load = self._mode_load(now_flag)
         self.debug = (estimate.copy(), low.copy(), high.copy(), reading.copy())
@@ -986,7 +1014,7 @@ class HybridV5Policy(BreakthroughV4Policy):
                 if self.heat_clock == 0 or self.prewarm_water_target > self.wat_min or can_precharge_tank:
                     floor_boil = self.wat_min
                     if self.heat_clock == 0 and float(np.min(estimate - c_lo_real)) < -0.35:
-                        floor_boil = max(self.wat_min, req_water - 6.0)
+                        floor_boil = min(self.water_target, max(self.wat_min, req_water - 6.0))
                     base_wt = max(self.water_target, 322.0) if (can_precharge_tank and self.water_target <= self.wat_min + 0.5) else self.water_target
                     self.water_target = float(np.clip(base_wt + d_boil, floor_boil, self.wat_max))
 

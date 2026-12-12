@@ -328,14 +328,156 @@ def test_3_gaming_mode_ram_cpu_gpu_audit() -> dict:
     }
 
 
+def _eval_continuity_case(job: tuple[str, str, str, float, int]) -> dict:
+    """Worker function for 2880-step Zero-Init Continuity Smoke Test."""
+    import numpy as np
+    from pathlib import Path
+
+    p_root = Path(__file__).resolve().parent
+    os.chdir(p_root)
+    if str(p_root) not in sys.path:
+        sys.path.insert(0, str(p_root))
+
+    from my_policy_v4 import BreakthroughV4Policy
+    from my_policy_v5 import HybridV5Policy, create_zero_init_actor_weights
+    from smart_buildings.evaluate import (
+        DEFAULT_SCENARIOS_DIR,
+        create_building_meta_data,
+        load_hybrid_environment,
+        validate_action,
+    )
+
+    bldg, weath, tag, u_const, num_steps = job
+    sdir = p_root / DEFAULT_SCENARIOS_DIR / bldg / weath
+    env = load_hybrid_environment(sdir / "config.gin")
+    env.metrics_path = None
+    env._occupancy_normalization_constant = 125.0
+    meta = create_building_meta_data(env, sdir)
+    spec = env.action_spec()
+
+    if tag == "v4_core":
+        pol = BreakthroughV4Policy(
+            meta, spec,
+            enable_gen_fix=True,
+            enable_pump_boiler_u=True,
+            enable_precool=True,
+            enable_occ_gating=False,
+        )
+    else:
+        w = create_zero_init_actor_weights(seed=42)
+        if abs(u_const) > 0.0:
+            raw_bias = float(np.arctanh(np.clip(u_const, -0.999999, 0.999999)))
+            w["ahu_head_b"] = np.full(w["ahu_head_b"].shape, raw_bias, dtype=np.float32)
+            w["glob_head_b"] = np.full(w["glob_head_b"].shape, raw_bias, dtype=np.float32)
+        pol = HybridV5Policy(meta, spec, weights_dict=w, enable_residual_rl=True)
+
+    obs, _ = env.reset()
+    tot_reward = 0.0
+    steps_run = 0
+    for _ in range(int(num_steps)):
+        raw_act = pol.get_action(obs)
+        act = validate_action(raw_act, spec)
+        obs, r, term, trunc, _ = env.step(act)
+        tot_reward += float(r)
+        steps_run += 1
+        if term or trunc:
+            break
+
+    return {
+        "scenario": f"{bldg}/{weath}",
+        "tag": tag,
+        "u_const": u_const,
+        "steps": steps_run,
+        "kaggle_per_step": (-tot_reward) / max(1, steps_run),
+        "guarded_steps": int(pol.stats.get("guarded_steps", 0)),
+        "rl_active_steps": int(pol.stats.get("v5_rl_active_steps", 0)),
+    }
+
+
+def test_4_zero_init_continuity_2880(num_steps: int = 2880) -> dict:
+    import concurrent.futures
+
+    print(f"\n[TEST 4] Zero-Init Continuity Smoke Test ({num_steps} steps: V4-Core u=0.0 vs u=+1e-5 vs u=-1e-5)...")
+    scenarios = [
+        ("building_train_5", "singapore_4"),
+        ("building_train_8", "fairbanks_8"),
+    ]
+    cases = [
+        ("v4_core", 0.0),
+        ("v5_u_zero", 0.0),
+        ("v5_u_pos_1e5", +1e-5),
+        ("v5_u_neg_1e5", -1e-5),
+    ]
+    jobs = [(b, w, tag, u_val, num_steps) for (b, w) in scenarios for (tag, u_val) in cases]
+    t0 = time.time()
+    max_workers = min(len(jobs), max(1, (os.cpu_count() or 4) - 2))
+    with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers) as ex:
+        rows = list(ex.map(_eval_continuity_case, jobs))
+
+    by_sc: dict[str, dict[str, dict]] = {}
+    for r in rows:
+        by_sc.setdefault(r["scenario"], {})[r["tag"]] = r
+
+    print(f"  Completed {len(jobs)} runs in {time.time() - t0:.1f}s:")
+    print(f"  {'Scenario':30s} | {'V4-Core (0)':>12s} | {'V5 (0.0)':>12s} | {'V5 (+1e-5)':>12s} | {'d(+1e-5)':>9s} | {'V5 (-1e-5)':>12s} | {'d(-1e-5)':>9s} | {'Guard':>5s}")
+    print("  " + "-" * 116)
+
+    summary_out: dict[str, dict] = {}
+    for b, w in scenarios:
+        sc = f"{b}/{w}"
+        m = by_sc[sc]
+        v4_kps = m["v4_core"]["kaggle_per_step"]
+        v5_0_kps = m["v5_u_zero"]["kaggle_per_step"]
+        v5_p_kps = m["v5_u_pos_1e5"]["kaggle_per_step"]
+        v5_n_kps = m["v5_u_neg_1e5"]["kaggle_per_step"]
+
+        dp_0 = 100.0 * (v5_0_kps - v4_kps) / max(v4_kps, 1e-12)
+        dp_p = 100.0 * (v5_p_kps - v4_kps) / max(v4_kps, 1e-12)
+        dp_n = 100.0 * (v5_n_kps - v4_kps) / max(v4_kps, 1e-12)
+        tot_guard = sum(int(m[k]["guarded_steps"]) for k in m)
+
+        print(
+            f"  {sc:30s} | {v4_kps:12.6f} | {v5_0_kps:12.6f} | "
+            f"{v5_p_kps:12.6f} | {dp_p:+8.4f}% | {v5_n_kps:12.6f} | {dp_n:+8.4f}% | {tot_guard:5d}"
+        )
+        assert tot_guard == 0, f"Guarded steps != 0 on {sc}: {tot_guard}"
+        assert abs(dp_0) < 1e-7, f"u=0 mismatch on {sc}: {dp_0}%"
+        assert abs(dp_p) < 0.05, f"Discontinuity at u=+1e-5 on {sc}: {dp_p:+.4f}% (limit < 0.05%)"
+        assert abs(dp_n) < 0.05, f"Discontinuity at u=-1e-5 on {sc}: {dp_n:+.4f}% (limit < 0.05%)"
+        assert m["v5_u_pos_1e5"]["rl_active_steps"] == num_steps
+        assert m["v5_u_neg_1e5"]["rl_active_steps"] == num_steps
+
+        summary_out[sc] = {
+            "v4_core": v4_kps,
+            "v5_zero": v5_0_kps,
+            "v5_pos_1e5": v5_p_kps,
+            "delta_pos_pct": round(dp_p, 6),
+            "v5_neg_1e5": v5_n_kps,
+            "delta_neg_pct": round(dp_n, 6),
+            "guarded_steps": tot_guard,
+        }
+    return summary_out
+
+
 if __name__ == "__main__":
-    r1 = test_1_zero_init_and_torch_numpy_parity()
-    r2 = test_2_latency_and_extreme_stress()
-    r3 = test_3_gaming_mode_ram_cpu_gpu_audit()
-    report = {"test_1_parity": r1, "test_2_latency_stress": r2, "test_3_gaming_mode_audit": r3}
-    out_file = PROJECT_ROOT / "v5_unit_and_resource_report.json"
-    out_file.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print("\n" + "=" * 88)
-    print("ALL STAGE 4.1 UNIT-TESTS & GAMING-MODE RESOURCE BENCHMARKS PASSED 100%!")
-    print(f"Saved report -> {out_file}")
-    print("=" * 88)
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only-continuity-2880", action="store_true")
+    ap.add_argument("--steps", type=int, default=2880)
+    args = ap.parse_args()
+
+    if args.only_continuity_2880:
+        r4 = test_4_zero_init_continuity_2880(num_steps=args.steps)
+        print("\nZERO-INIT CONTINUITY SMOKE TEST PASSED 100% (< 0.05%, guarded_steps=0)!")
+    else:
+        r1 = test_1_zero_init_and_torch_numpy_parity()
+        r2 = test_2_latency_and_extreme_stress()
+        r3 = test_3_gaming_mode_ram_cpu_gpu_audit()
+        report = {"test_1_parity": r1, "test_2_latency_stress": r2, "test_3_gaming_mode_audit": r3}
+        out_file = PROJECT_ROOT / "v5_unit_and_resource_report.json"
+        out_file.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        print("\n" + "=" * 88)
+        print("ALL STAGE 4.1 UNIT-TESTS & GAMING-MODE RESOURCE BENCHMARKS PASSED 100%!")
+        print(f"Saved report -> {out_file}")
+        print("=" * 88)
