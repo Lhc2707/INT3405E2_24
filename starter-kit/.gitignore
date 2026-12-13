@@ -40,4 +40,5 @@ smart_buildings/test_scenarios/
 **/test_set*/
 
 checkpoints_v5*/
+checkpoints_v8*/
 *.pt
