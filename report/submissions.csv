@@ -1,0 +1,14 @@
+artifact,internal_policy,source_locator,score_kaggle_reported,score_evidence_status,leaderboard_split,submission_id,preview_scenario,preview_reward,preview_steps,notes
+smartbuildingbynmindui (1).ipynb,HeatBalanceDispatchPolicy,attachment,,no_receipt_or_score,,,building_train_1/atlanta_2,-23.3035542901016,8641,Public baseline nmindui
+new-version-3.ipynb,OptimizedHeatBalancePolicy,Downloads and user conversation,0.00947,user_reported_unverified,,,building_train_1/atlanta_2,-22.669336112257042,8641,V3 baseline of viet experiments
+smart-buildings-v3-hybrid-dispatch-submission.ipynb,V3 hybrid dispatch,working tree and user conversation,0.00946,user_reported_unverified,,,,,,Match Kaggle version to exact notebook before final
+kaggle_submission.ipynb,cuong V1,origin/cuong and internal summary section 4.1,0.00948,team_report_unverified,,,,,,Internal milestone
+kaggle_submission_v2.ipynb,cuong V2,origin/cuong and internal summary section 4.1,0.00946,team_report_unverified,,,,,,Separate from viet Hybrid
+new-version-6.ipynb,BreakthroughV4Policy,Downloads and user confirmation,0.00938,user_confirmed_kaggle_score,,,building_train_1/atlanta_2,-22.370178100884914,8641,Notebook numbering differs from cuong internal policy numbering
+smart-buildings-v6-combined-submission.ipynb,V6 early risk plus cooling lookahead,working tree and user confirmation,0.00939,user_confirmed_kaggle_score,,,,,,Local aggregate improved while Kaggle score worsened
+new-version-7.ipynb,HybridV5Policy,Downloads,,no_receipt_or_score,,,building_train_1/atlanta_2,-22.370178100884914,8641,PPO integration family
+new-version-8.ipynb,BreakthroughV7Policy GraphExact,Downloads and internal summary section 4.1,0.00935,team_report_for_policy_version_link_pending,,,building_train_1/atlanta_2,-22.265332995771132,8641,The internal report assigns 0.00935 to V7-GraphExact
+new-version-9.ipynb,BreakthroughV8Policy V8-Cloud,user confirmation in project chat and matching notebook attachment,0.00931,user_confirmed_kaggle_score,,,building_train_1/atlanta_2,-22.20701156258201,8641,Selected notebook code matches V8-Cloud; older internal summary attributed 0.00934 to Cloud
+kaggle_submission_v8.ipynb,BreakthroughV8Policy V8-Local,origin/cuong and internal summary sections 3.6-3.7,0.00931,team_report_unverified,,,,,,Different embedded latent vector from selected notebook
+kaggle_submission_v8_5.ipynb,BreakthroughV85Policy,origin/cuong,,no_receipt_or_score,,,,,,Tracked V8.5 experiment anchored on V8-Cloud
+kaggle_submission_v9.ipynb,Contextual V9 18D,internal summary section 3.8,,not_present_in_audited_branch,,,,,,Separate internal experiment described in report
