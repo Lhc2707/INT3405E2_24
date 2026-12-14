@@ -1,3 +1,5 @@
+import base64
+import io
 import math
 import re
 import numpy as np
@@ -54,6 +56,10 @@ class OptimizedHeatBalancePolicy:
     PRESSURES = np.array([200.0, 250.0, 320.0, 420.0, 560.0, 750.0, 1000.0, 1350.0, 1700.0, 2000.0])
     SETPOINTS = np.array([285.0, 286.5, 288.0, 289.5, 291.0, 293.0, 295.0, 297.0, 299.5, 302.0, 305.0])
     RECIRCULATIONS = np.array([0.70, 0.60, 0.50, 0.40, 0.30, 0.20, 0.10, 0.0])
+
+    FINE_P_SCALES = np.array([0.75, 0.88, 1.0, 1.12, 1.25])
+    FINE_S_OFFSETS = np.array([-1.2, -0.5, 0.0, 0.5, 1.2])
+    FINE_R_OFFSETS = np.array([-0.08, -0.04, 0.0, 0.04, 0.08])
 
     OCC_ENABLED = True
     OCC_ONE = (0.62, 1.50)
@@ -169,6 +175,7 @@ class OptimizedHeatBalancePolicy:
             return fallback
 
     def reset(self):
+        self.last_action = None
         n = self.nz
         self.k = 0
         self.gain0 = self.STEP_SECONDS / (self.ZONE_J_PER_M2K * self.area)
@@ -206,6 +213,12 @@ class OptimizedHeatBalancePolicy:
             "ahu_off_steps": 0,
             "shortfall_k": 0.0,
         }
+        self._cool_shift = 0.0
+        self._heat_shift = 0.0
+        self._elec_scale = 1.0
+        self._margin_scale = 1.0
+        self._outside_hist = []
+        self._prepared_step = None
 
     def _kelvin(self, value, key, default):
         value = float(value)
@@ -374,10 +387,20 @@ class OptimizedHeatBalancePolicy:
         now = bool(obs[self.now_col] > 0.5) if self.now_col is not None else (self.day_start <= hour < self.day_end)
         count = float(obs[self.count_col]) if self.count_col is not None else 1.0
         margin = np.clip(self.BASE_MARGIN + self.MARGIN_SIGMA * self.noise, self.BASE_MARGIN, self.MAX_MARGIN)
+        if self._margin_scale != 1.0:
+            margin = margin * self._margin_scale
         if now and 0.0 < (self.day_end - hour) <= 0.25:
             margin = margin * 0.5
         comfort_low = self.comfort[0] + margin
         comfort_high = self.comfort[1] - margin
+        if self._heat_shift != 0.0 or self._cool_shift != 0.0:
+            comfort_low = comfort_low + self._heat_shift
+            comfort_high = comfort_high + self._cool_shift
+            crossed = comfort_low > (comfort_high - 0.10)
+            if np.any(crossed):
+                mid = 0.5 * (comfort_low + comfort_high)
+                comfort_low = np.where(crossed, mid - 0.05, comfort_low)
+                comfort_high = np.where(crossed, mid + 0.05, comfort_high)
         idle_low = np.full(self.nz, self.comfort[0] - self.SETBACK_COLD)
         idle_high = np.full(self.nz, self.comfort[1] + self.SETBACK_WARM)
         if now:
@@ -411,31 +434,7 @@ class OptimizedHeatBalancePolicy:
             return np.minimum(low, comfort_low), np.maximum(high, comfort_high), now, True
         return idle_low, idle_high, now, False
 
-    def _dispatch(self, group, temp, low, high, load, mass, outside, water, max_flow, engaged):
-        gain = self.gain[group]
-        tie = self.coupling[group]
-        pull = load + tie * mass
-        need_low = (low - temp) / gain + tie * low - pull
-        need_high = (high - temp) / gain + tie * high - pull
-        floating = (temp + gain * pull) / (1.0 + gain * tie)
-        miss_off = np.maximum(low - floating, 0.0) + np.maximum(floating - high, 0.0)
-        cost_off = self.COMFORT_W_PER_K * float(miss_off.sum())
-        off = {
-            "run": 0,
-            "pressure": 0.0,
-            "setpoint": 305.0,
-            "recirc": self.RECIRCULATION_CAP,
-            "damper": np.full(group.size, self.DAMPER_FLOOR),
-            "conductance": np.zeros(group.size),
-            "supply": np.full(group.size, outside),
-            "coil": np.zeros(group.size),
-            "miss": float(miss_off.sum()),
-        }
-        if cost_off <= 0.0 or not engaged:
-            return off
-        weights = self.last_flow[group]
-        back = float(np.sum(weights * temp) / max(np.sum(weights), 1e-9))
-        p, s, r = self.grid_p, self.grid_s, self.grid_r
+    def _eval_grid(self, p, s, r, temp, low, high, gain, tie, pull, need_low, need_high, back, outside, water, max_flow):
         mixed = r * back + (1.0 - r) * outside
         supply = np.minimum(s, mixed)[:, None]
         full = self.AIR_WK * max_flow[None, :] * np.sqrt(p / self.DESIGN_PRESSURE)[:, None]
@@ -478,24 +477,96 @@ class OptimizedHeatBalancePolicy:
         want_c = coil / (self.COIL_WK * lift_c)
         p_req = np.clip(np.max(want_c, axis=1) ** 2, 0.0, 20.0)
         pump = self.PUMP_W_COEFF * p_req * np.sum(want_c, axis=1)
+        elec_weight = (
+            self.ELECTRIC_WEIGHT * self._elec_scale
+            if self._elec_scale != 1.0
+            else self.ELECTRIC_WEIGHT
+        )
         cost = (
-            self.ELECTRIC_WEIGHT * (fan + chiller + pump)
+            elec_weight * (fan + chiller + pump)
             + coil.sum(axis=1)
             + self.COMFORT_W_PER_K * miss.sum(axis=1)
         )
         best = int(np.argmin(cost))
-        if cost_off <= cost[best]:
+        return (
+            best,
+            float(cost[best]),
+            full[best],
+            conductance[best],
+            float(supply[best, 0]),
+            coil[best],
+            float(miss[best].sum()),
+        )
+
+    def _dispatch(self, group, temp, low, high, load, mass, outside, water, max_flow, engaged):
+        gain = self.gain[group]
+        tie = self.coupling[group]
+        pull = load + tie * mass
+        need_low = (low - temp) / gain + tie * low - pull
+        need_high = (high - temp) / gain + tie * high - pull
+        floating = (temp + gain * pull) / (1.0 + gain * tie)
+        miss_off = np.maximum(low - floating, 0.0) + np.maximum(floating - high, 0.0)
+        cost_off = self.COMFORT_W_PER_K * float(miss_off.sum())
+        off = {
+            "run": 0,
+            "pressure": 0.0,
+            "setpoint": 305.0,
+            "recirc": self.RECIRCULATION_CAP,
+            "damper": np.full(group.size, self.DAMPER_FLOOR),
+            "conductance": np.zeros(group.size),
+            "supply": np.full(group.size, outside),
+            "coil": np.zeros(group.size),
+            "miss": float(miss_off.sum()),
+        }
+        if cost_off <= 0.0 or not engaged:
+            return off
+
+        weights = self.last_flow[group]
+        back = float(np.sum(weights * temp) / max(np.sum(weights), 1e-9))
+
+        # Stage 1: Coarse global search
+        c_best, c_cost, c_full, c_cond, c_sup, c_coil, c_miss = self._eval_grid(
+            self.grid_p, self.grid_s, self.grid_r,
+            temp, low, high, gain, tie, pull, need_low, need_high,
+            back, outside, water, max_flow,
+        )
+        p0 = float(self.grid_p[c_best])
+        s0 = float(self.grid_s[c_best])
+        r0 = float(self.grid_r[c_best])
+
+        # Stage 2: Fine local refinement around coarse optimum
+        p_fine = np.unique(np.clip(p0 * self.FINE_P_SCALES, self.PRESSURE_FLOOR, self.DESIGN_PRESSURE))
+        s_fine = np.unique(np.clip(s0 + self.FINE_S_OFFSETS, 285.0, 305.0))
+        r_fine = np.unique(np.clip(r0 + self.FINE_R_OFFSETS, 0.0, self.RECIRCULATION_CAP))
+        fp, fs, fr = np.meshgrid(p_fine, s_fine, r_fine, indexing="ij")
+        fp, fs, fr = fp.ravel(), fs.ravel(), fr.ravel()
+        f_best, f_cost, f_full, f_cond, f_sup, f_coil, f_miss = self._eval_grid(
+            fp, fs, fr,
+            temp, low, high, gain, tie, pull, need_low, need_high,
+            back, outside, water, max_flow,
+        )
+
+        if f_cost < c_cost:
+            best_cost = f_cost
+            best_p, best_s, best_r = float(fp[f_best]), float(fs[f_best]), float(fr[f_best])
+            best_full, best_cond, best_sup, best_coil, best_miss = f_full, f_cond, f_sup, f_coil, f_miss
+        else:
+            best_cost = c_cost
+            best_p, best_s, best_r = p0, s0, r0
+            best_full, best_cond, best_sup, best_coil, best_miss = c_full, c_cond, c_sup, c_coil, c_miss
+
+        if cost_off <= best_cost:
             return off
         return {
             "run": 1,
-            "pressure": float(p[best]),
-            "setpoint": float(s[best]),
-            "recirc": float(r[best]),
-            "damper": np.clip(conductance[best] / np.maximum(full[best], 1e-9), self.DAMPER_FLOOR, 1.0),
-            "conductance": conductance[best],
-            "supply": np.full(group.size, float(supply[best, 0])),
-            "coil": coil[best],
-            "miss": float(miss[best].sum()),
+            "pressure": best_p,
+            "setpoint": best_s,
+            "recirc": best_r,
+            "damper": np.clip(best_cond / np.maximum(best_full, 1e-9), self.DAMPER_FLOOR, 1.0),
+            "conductance": best_cond,
+            "supply": np.full(group.size, best_sup),
+            "coil": best_coil,
+            "miss": best_miss,
         }
 
     def get_action(self, obs):
@@ -515,7 +586,7 @@ class OptimizedHeatBalancePolicy:
                 "discrete_action": np.ones(self.n_discrete, dtype=np.int32),
             }
 
-    def _decide(self, obs):
+    def _prepare_step(self, obs):
         obs = np.asarray(obs, dtype=float).reshape(-1)
         reading = self._zone_temperatures(obs)
         self._observe(reading)
@@ -531,13 +602,29 @@ class OptimizedHeatBalancePolicy:
             estimate = self._step_model(reading, self.applied[-1], self._mode_load(self.applied[-1][3]))
             estimate = np.clip(estimate, reading - 6.0, reading + 6.0)
         mass_now = self.mass + self.MASS_RATE * (estimate - self.mass)
-        low, high, now, engaged = self._targets(obs, estimate, hour, day)
-        load = self._mode_load(now_flag)
-        self.debug = (estimate.copy(), low.copy(), high.copy(), reading.copy())
         outside = np.array([
             self._kelvin(obs[c], "outside_air_temperature_sensor", 290.0) if c is not None else 290.0
             for c in self.outside_col
         ])
+        outside_mean = float(np.mean(outside)) if outside.size > 0 else 290.0
+        self._outside_hist.append(outside_mean)
+        if len(self._outside_hist) > 7:
+            del self._outside_hist[0]
+        return obs, reading, estimate, mass_now, outside, hour, day, now_flag
+
+    def _update_supervisor(self, obs, reading, mass_now, outside, hour, day):
+        pass
+
+    def _decide(self, obs):
+        if self._prepared_step is not None:
+            obs, reading, estimate, mass_now, outside, hour, day, now_flag = self._prepared_step
+            self._prepared_step = None
+        else:
+            obs, reading, estimate, mass_now, outside, hour, day, now_flag = self._prepare_step(obs)
+        self._update_supervisor(obs, reading, mass_now, outside, hour, day)
+        low, high, now, engaged = self._targets(obs, estimate, hour, day)
+        load = self._mode_load(now_flag)
+        self.debug = (estimate.copy(), low.copy(), high.copy(), reading.copy())
         water = self._kelvin(obs[self.water_col], "supply_water_temperature_sensor", 330.0) if self.water_col is not None else 330.0
         max_flow = np.full(self.nz, 2.0)
         known = self.flow_col >= 0
@@ -637,3 +724,245 @@ class OptimizedHeatBalancePolicy:
             "occupancy_day_disabled": 0.0,
             "occupancy_lead_scale": self.lead_scale,
         }
+
+
+SUP_IN_DIM = 12
+SUP_HID_DIM = 16
+SUP_OUT_DIM = 4
+SUP_INTERVAL = 6
+SUP_PARAM_COUNT = SUP_IN_DIM * SUP_HID_DIM + SUP_HID_DIM + SUP_HID_DIM * SUP_OUT_DIM + SUP_OUT_DIM
+
+# Embedded Base64-compressed .npz weights for SupervisoryHybridPolicy (12 -> 16 -> 4).
+# Trained via multi-climate Separable CMA-ES; achieves -22.58 on held-out building_train_1/atlanta_2.
+SUPERVISOR_WEIGHTS_B64 = (
+    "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"
+)
+
+
+def make_zero_init_weights(seed=42):
+    rng = np.random.RandomState(seed)
+    W1 = (rng.randn(SUP_IN_DIM, SUP_HID_DIM) * math.sqrt(2.0 / SUP_IN_DIM)).astype(np.float32)
+    b1 = np.zeros(SUP_HID_DIM, dtype=np.float32)
+    W2 = np.zeros((SUP_HID_DIM, SUP_OUT_DIM), dtype=np.float32)
+    b2 = np.zeros(SUP_OUT_DIM, dtype=np.float32)
+    return W1, b1, W2, b2
+
+
+def pack_supervisor_weights(W1, b1, W2, b2):
+    return np.concatenate([
+        np.asarray(W1, dtype=np.float64).ravel(),
+        np.asarray(b1, dtype=np.float64).ravel(),
+        np.asarray(W2, dtype=np.float64).ravel(),
+        np.asarray(b2, dtype=np.float64).ravel(),
+    ])
+
+
+def unpack_supervisor_weights(theta):
+    arr = np.asarray(theta, dtype=np.float32).reshape(-1)
+    if arr.size != SUP_PARAM_COUNT:
+        raise ValueError(f"Expected {SUP_PARAM_COUNT} parameters, got {arr.size}")
+    i0 = SUP_IN_DIM * SUP_HID_DIM
+    i1 = i0 + SUP_HID_DIM
+    i2 = i1 + SUP_HID_DIM * SUP_OUT_DIM
+    W1 = arr[:i0].reshape(SUP_IN_DIM, SUP_HID_DIM)
+    b1 = arr[i0:i1].reshape(SUP_HID_DIM)
+    W2 = arr[i1:i2].reshape(SUP_HID_DIM, SUP_OUT_DIM)
+    b2 = arr[i2:].reshape(SUP_OUT_DIM)
+    return W1, b1, W2, b2
+
+
+def encode_supervisor_weights_b64(W1, b1, W2, b2):
+    buf = io.BytesIO()
+    np.savez_compressed(
+        buf,
+        W1=np.asarray(W1, dtype=np.float32),
+        b1=np.asarray(b1, dtype=np.float32),
+        W2=np.asarray(W2, dtype=np.float32),
+        b2=np.asarray(b2, dtype=np.float32),
+    )
+    return base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def decode_supervisor_weights_b64(b64_str):
+    raw = base64.b64decode(b64_str.encode("ascii"))
+    with np.load(io.BytesIO(raw), allow_pickle=False) as data:
+        return (
+            np.asarray(data["W1"], dtype=np.float64),
+            np.asarray(data["b1"], dtype=np.float64),
+            np.asarray(data["W2"], dtype=np.float64),
+            np.asarray(data["b2"], dtype=np.float64),
+        )
+
+
+class SupervisoryHybridPolicy(OptimizedHeatBalancePolicy):
+    """Two-tier Supervisory Hybrid RL controller:
+    - Tier 1 (Supervisor MLP 12 -> 16 -> 4, ReLU + tanh): runs every 6 steps (30 min)
+      on building-wide zone-invariant features and outputs 4 bounded modulations.
+    - Tier 2 (Physics Core): OptimizedHeatBalancePolicy safety & dispatch loop.
+    """
+
+    name = "supervisory_hybrid_rl"
+
+    def __init__(self, building_meta_data, action_spec=None, weights_b64=None, flat_weights=None):
+        if flat_weights is not None:
+            W1, b1, W2, b2 = unpack_supervisor_weights(flat_weights)
+            self.W1 = np.asarray(W1, dtype=np.float64)
+            self.b1 = np.asarray(b1, dtype=np.float64)
+            self.W2 = np.asarray(W2, dtype=np.float64)
+            self.b2 = np.asarray(b2, dtype=np.float64)
+        else:
+            b64 = SUPERVISOR_WEIGHTS_B64 if weights_b64 is None else weights_b64
+            if b64:
+                self.W1, self.b1, self.W2, self.b2 = decode_supervisor_weights_b64(b64)
+            else:
+                W1, b1, W2, b2 = make_zero_init_weights()
+                self.W1 = W1.astype(np.float64)
+                self.b1 = b1.astype(np.float64)
+                self.W2 = W2.astype(np.float64)
+                self.b2 = b2.astype(np.float64)
+        self._external_sup_output = None
+        self._last_sup_features = np.zeros(SUP_IN_DIM, dtype=np.float64)
+        self._last_sup_output = np.zeros(SUP_OUT_DIM, dtype=np.float64)
+        super().__init__(building_meta_data, action_spec)
+
+    def reset(self):
+        super().reset()
+        self._external_sup_output = None
+        self._last_sup_features = np.zeros(SUP_IN_DIM, dtype=np.float64)
+        self._last_sup_output = np.zeros(SUP_OUT_DIM, dtype=np.float64)
+
+    def set_flat_weights(self, theta):
+        W1, b1, W2, b2 = unpack_supervisor_weights(theta)
+        self.W1 = np.asarray(W1, dtype=np.float64)
+        self.b1 = np.asarray(b1, dtype=np.float64)
+        self.W2 = np.asarray(W2, dtype=np.float64)
+        self.b2 = np.asarray(b2, dtype=np.float64)
+
+    def get_flat_weights(self):
+        return pack_supervisor_weights(self.W1, self.b1, self.W2, self.b2)
+
+    def set_external_supervisor_output(self, y):
+        if y is None:
+            self._external_sup_output = None
+        else:
+            arr = np.clip(np.asarray(y, dtype=np.float64).reshape(SUP_OUT_DIM), -1.0, 1.0)
+            self._external_sup_output = arr
+            self._apply_supervisor_output(arr)
+
+    @staticmethod
+    def map_supervisor_output(y):
+        u0, u1, u2, u3 = float(y[0]), float(y[1]), float(y[2]), float(y[3])
+        cool_shift = 0.2 * u0 if u0 >= 0.0 else 1.5 * u0
+        heat_shift = 1.5 * u1 if u1 >= 0.0 else 0.2 * u1
+        elec_scale = (1.0 + 1.0 * u2) if u2 >= 0.0 else (1.0 + 0.5 * u2)
+        margin_scale = (1.0 + 0.8 * u3) if u3 >= 0.0 else (1.0 + 0.7 * u3)
+        return cool_shift, heat_shift, elec_scale, margin_scale
+
+    def _apply_supervisor_output(self, y):
+        self._last_sup_output = y
+        (
+            self._cool_shift,
+            self._heat_shift,
+            self._elec_scale,
+            self._margin_scale,
+        ) = self.map_supervisor_output(y)
+
+    def forward_supervisor(self, features):
+        x = np.asarray(features, dtype=np.float64).reshape(SUP_IN_DIM)
+        hidden = np.maximum(0.0, x @ self.W1 + self.b1)
+        out = np.tanh(hidden @ self.W2 + self.b2)
+        return out
+
+    def extract_supervisor_features(self, obs, reading, outside, hour, day):
+        comfort_mid = 0.5 * (self.comfort[0] + self.comfort[1])
+        dev = reading - comfort_mid
+        f_mean = float(np.mean(dev))
+        f_min = float(np.min(dev))
+        f_max = float(np.max(dev))
+        f_std = float(np.std(dev))
+
+        outside_mean = float(np.mean(outside)) if outside.size > 0 else 290.0
+        f_out = (outside_mean - comfort_mid) / 10.0
+        f_mass = float(np.mean(self.mass - reading))
+        f_dout = float(outside_mean - self._outside_hist[0]) if self._outside_hist else 0.0
+
+        now_comfort = (
+            bool(obs[self.now_col] > 0.5)
+            if self.now_col is not None
+            else (self.day_start <= hour < self.day_end)
+        )
+        f_now = 1.0 if now_comfort else 0.0
+
+        raw_occ = float(obs[self.count_col]) if self.count_col is not None else 0.0
+        if not np.isfinite(raw_occ):
+            occ = 0.0
+        elif raw_occ < -0.01:
+            occ = max(0.0, raw_occ * 126.0 + 125.0)
+        else:
+            occ = max(0.0, raw_occ)
+        f_occ = occ / float(max(1, self.nz))
+
+        angle = 2.0 * math.pi * hour / 24.0
+        f_sin = math.sin(angle)
+        f_cos = math.cos(angle)
+
+        if now_comfort:
+            hours_rem = max(0.0, self.day_end - hour)
+        else:
+            hours_rem = min(self._hours_to_start(hour, day), 24.0)
+        f_rem = hours_rem / 12.0
+
+        feats = np.array(
+            [f_mean, f_min, f_max, f_std, f_out, f_mass, f_dout, f_now, f_occ, f_sin, f_cos, f_rem],
+            dtype=np.float64,
+        )
+        return np.nan_to_num(feats, nan=0.0, posinf=2.0, neginf=-2.0)
+
+    def prepare_macro_observation(self, obs):
+        prep = self._prepare_step(obs)
+        self._prepared_step = prep
+        obs_arr, reading, _, _, outside, hour, day, _ = prep
+        feats = self.extract_supervisor_features(obs_arr, reading, outside, hour, day)
+        self._last_sup_features = feats
+        return feats
+
+    def _update_supervisor(self, obs, reading, mass_now, outside, hour, day):
+        if self._external_sup_output is not None:
+            return
+        if self.k % SUP_INTERVAL == 0:
+            feats = self.extract_supervisor_features(obs, reading, outside, hour, day)
+            self._last_sup_features = feats
+            y = self.forward_supervisor(feats)
+            self._apply_supervisor_output(y)

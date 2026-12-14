@@ -1,0 +1,288 @@
+{
+  "target_count": 28,
+  "generated_count": 28,
+  "gin_paths": [
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0510\\atlanta_1\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0511\\denver_1\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0512\\fairbanks_2\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0513\\minneapolis_1\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0515\\phoenix_5\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0517\\singapore_3\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0518\\atlanta_3\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0519\\denver_2\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0520\\fairbanks_3\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0522\\minneapolis_2\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0523\\phoenix_6\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0524\\singapore_5\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0525\\atlanta_4\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0527\\denver_3\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0531\\fairbanks_4\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0532\\minneapolis_8\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0533\\phoenix_3\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0536\\singapore_8\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0541\\atlanta_5\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0542\\denver_4\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0548\\fairbanks_5\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0551\\minneapolis_3\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0553\\phoenix_7\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0554\\singapore_1\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0559\\atlanta_6\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0560\\denver_5\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0571\\fairbanks_6\\config.gin",
+    "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0572\\minneapolis_4\\config.gin"
+  ],
+  "records": [
+    {
+      "seed": 510,
+      "building": "building_proc_0510",
+      "weather": "atlanta_1",
+      "num_floors": 3,
+      "work_occupancy": 2,
+      "facade_u": 1.7876,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0510\\atlanta_1\\config.gin"
+    },
+    {
+      "seed": 511,
+      "building": "building_proc_0511",
+      "weather": "denver_1",
+      "num_floors": 2,
+      "work_occupancy": 1,
+      "facade_u": 1.3656,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0511\\denver_1\\config.gin"
+    },
+    {
+      "seed": 512,
+      "building": "building_proc_0512",
+      "weather": "fairbanks_2",
+      "num_floors": 3,
+      "work_occupancy": 2,
+      "facade_u": 1.9938,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0512\\fairbanks_2\\config.gin"
+    },
+    {
+      "seed": 513,
+      "building": "building_proc_0513",
+      "weather": "minneapolis_1",
+      "num_floors": 2,
+      "work_occupancy": 1,
+      "facade_u": 1.8484,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0513\\minneapolis_1\\config.gin"
+    },
+    {
+      "seed": 515,
+      "building": "building_proc_0515",
+      "weather": "phoenix_5",
+      "num_floors": 3,
+      "work_occupancy": 2,
+      "facade_u": 1.1049,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0515\\phoenix_5\\config.gin"
+    },
+    {
+      "seed": 517,
+      "building": "building_proc_0517",
+      "weather": "singapore_3",
+      "num_floors": 3,
+      "work_occupancy": 1,
+      "facade_u": 1.6583,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0517\\singapore_3\\config.gin"
+    },
+    {
+      "seed": 518,
+      "building": "building_proc_0518",
+      "weather": "atlanta_3",
+      "num_floors": 3,
+      "work_occupancy": 2,
+      "facade_u": 2.0608,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0518\\atlanta_3\\config.gin"
+    },
+    {
+      "seed": 519,
+      "building": "building_proc_0519",
+      "weather": "denver_2",
+      "num_floors": 2,
+      "work_occupancy": 1,
+      "facade_u": 1.3504,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0519\\denver_2\\config.gin"
+    },
+    {
+      "seed": 520,
+      "building": "building_proc_0520",
+      "weather": "fairbanks_3",
+      "num_floors": 4,
+      "work_occupancy": 2,
+      "facade_u": 1.688,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0520\\fairbanks_3\\config.gin"
+    },
+    {
+      "seed": 522,
+      "building": "building_proc_0522",
+      "weather": "minneapolis_2",
+      "num_floors": 3,
+      "work_occupancy": 1,
+      "facade_u": 1.4552,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0522\\minneapolis_2\\config.gin"
+    },
+    {
+      "seed": 523,
+      "building": "building_proc_0523",
+      "weather": "phoenix_6",
+      "num_floors": 3,
+      "work_occupancy": 2,
+      "facade_u": 1.7769,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0523\\phoenix_6\\config.gin"
+    },
+    {
+      "seed": 524,
+      "building": "building_proc_0524",
+      "weather": "singapore_5",
+      "num_floors": 4,
+      "work_occupancy": 1,
+      "facade_u": 1.5055,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0524\\singapore_5\\config.gin"
+    },
+    {
+      "seed": 525,
+      "building": "building_proc_0525",
+      "weather": "atlanta_4",
+      "num_floors": 3,
+      "work_occupancy": 2,
+      "facade_u": 1.2574,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0525\\atlanta_4\\config.gin"
+    },
+    {
+      "seed": 527,
+      "building": "building_proc_0527",
+      "weather": "denver_3",
+      "num_floors": 4,
+      "work_occupancy": 1,
+      "facade_u": 1.8556,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0527\\denver_3\\config.gin"
+    },
+    {
+      "seed": 531,
+      "building": "building_proc_0531",
+      "weather": "fairbanks_4",
+      "num_floors": 4,
+      "work_occupancy": 2,
+      "facade_u": 1.1467,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0531\\fairbanks_4\\config.gin"
+    },
+    {
+      "seed": 532,
+      "building": "building_proc_0532",
+      "weather": "minneapolis_8",
+      "num_floors": 2,
+      "work_occupancy": 1,
+      "facade_u": 1.6091,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0532\\minneapolis_8\\config.gin"
+    },
+    {
+      "seed": 533,
+      "building": "building_proc_0533",
+      "weather": "phoenix_3",
+      "num_floors": 4,
+      "work_occupancy": 2,
+      "facade_u": 1.5082,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0533\\phoenix_3\\config.gin"
+    },
+    {
+      "seed": 536,
+      "building": "building_proc_0536",
+      "weather": "singapore_8",
+      "num_floors": 3,
+      "work_occupancy": 1,
+      "facade_u": 1.9125,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0536\\singapore_8\\config.gin"
+    },
+    {
+      "seed": 541,
+      "building": "building_proc_0541",
+      "weather": "atlanta_5",
+      "num_floors": 3,
+      "work_occupancy": 2,
+      "facade_u": 1.4047,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0541\\atlanta_5\\config.gin"
+    },
+    {
+      "seed": 542,
+      "building": "building_proc_0542",
+      "weather": "denver_4",
+      "num_floors": 2,
+      "work_occupancy": 1,
+      "facade_u": 1.0384,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0542\\denver_4\\config.gin"
+    },
+    {
+      "seed": 548,
+      "building": "building_proc_0548",
+      "weather": "fairbanks_5",
+      "num_floors": 3,
+      "work_occupancy": 2,
+      "facade_u": 1.3098,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0548\\fairbanks_5\\config.gin"
+    },
+    {
+      "seed": 551,
+      "building": "building_proc_0551",
+      "weather": "minneapolis_3",
+      "num_floors": 2,
+      "work_occupancy": 1,
+      "facade_u": 1.715,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0551\\minneapolis_3\\config.gin"
+    },
+    {
+      "seed": 553,
+      "building": "building_proc_0553",
+      "weather": "phoenix_7",
+      "num_floors": 3,
+      "work_occupancy": 2,
+      "facade_u": 1.5555,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0553\\phoenix_7\\config.gin"
+    },
+    {
+      "seed": 554,
+      "building": "building_proc_0554",
+      "weather": "singapore_1",
+      "num_floors": 3,
+      "work_occupancy": 1,
+      "facade_u": 2.0292,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0554\\singapore_1\\config.gin"
+    },
+    {
+      "seed": 559,
+      "building": "building_proc_0559",
+      "weather": "atlanta_6",
+      "num_floors": 3,
+      "work_occupancy": 2,
+      "facade_u": 1.2035,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0559\\atlanta_6\\config.gin"
+    },
+    {
+      "seed": 560,
+      "building": "building_proc_0560",
+      "weather": "denver_5",
+      "num_floors": 3,
+      "work_occupancy": 1,
+      "facade_u": 1.2214,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0560\\denver_5\\config.gin"
+    },
+    {
+      "seed": 571,
+      "building": "building_proc_0571",
+      "weather": "fairbanks_6",
+      "num_floors": 3,
+      "work_occupancy": 2,
+      "facade_u": 1.933,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0571\\fairbanks_6\\config.gin"
+    },
+    {
+      "seed": 572,
+      "building": "building_proc_0572",
+      "weather": "minneapolis_4",
+      "num_floors": 3,
+      "work_occupancy": 1,
+      "facade_u": 1.0986,
+      "gin_path": "C:\\Users\\thinh\\Desktop\\INT3405E2_24\\starter-kit\\v5_procedural_scenarios\\building_proc_0572\\minneapolis_4\\config.gin"
+    }
+  ]
+}

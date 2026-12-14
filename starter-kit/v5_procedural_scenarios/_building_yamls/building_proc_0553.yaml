@@ -1,0 +1,25 @@
+name: building_proc_0553
+seed: 553
+floor_plan:
+  width: 410
+  height: 203
+  num_floors: 3
+  min_room_size: 27
+  max_room_size: 41
+  building_shape: composite
+  shape_ratio: 0.2831992024867873
+  composite_coverage: 0.7270424022179183
+  composite_style: architectural
+ahu:
+  num_ahus: 7
+simulation:
+  start_timestamp: 2023-07-10 06:00
+  num_days_in_episode: 30
+  occupants_per_zone: 2
+materials:
+  exterior_cv_conductivity: 0.2908
+  exterior_cv_density: 1101.95
+  interior_mass_cv_density: 26.124
+  interior_wall_cv_conductivity: 0.4677
+  interior_wall_cv_density: 223.871
+  exterior_cv_heat_capacity: 998.4547

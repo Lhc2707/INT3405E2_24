@@ -15,7 +15,6 @@ with SimulationTracker, and saves results under ``smart_buildings/results``.
 """
 
 from __future__ import annotations
-from my_policy import OptimizedHeatBalancePolicy
 import argparse
 import glob
 import json
@@ -31,6 +30,13 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
+# These policy modules also support direct execution by the experiment scripts.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from airflow_policy import AirflowAwarePolicy
+from collect_residuals import ResidualCollectorPolicy
+from hybrid_policy import HybridHeatBalancePolicy
+from my_policy import OptimizedHeatBalancePolicy, SupervisoryHybridPolicy
 
 import gin
 import matplotlib.pyplot as plt
@@ -89,7 +95,12 @@ from smart_buildings.smart_control.utils.scenario_generator import (
 #
 # There is no learned baseline, and no policy here requires torch.
 POLICY_MAP: dict[str, type[Any]] = {
+    "airflow": AirflowAwarePolicy,
+    "collector": ResidualCollectorPolicy,
+    "hybrid": HybridHeatBalancePolicy,
     "my_policy": OptimizedHeatBalancePolicy,
+    "baseline_physics": OptimizedHeatBalancePolicy,
+    "supervisory_hybrid_rl": SupervisoryHybridPolicy,
     "transfer": TransferPolicy,
     "bang_bang": BangBangPolicy,
     "fixed_setpoint": FixedSetpointPolicy,
@@ -841,6 +852,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Plot floor plan and zone map for the first scenario and exit",
     )
+    parser.add_argument(
+    "--save-residuals",
+    type=Path,
+    default=None,
+    help="Đường dẫn lưu file .npz phần dư nhiệt (ví dụ: train_residuals.npz)",
+    )
     return parser
 
 
@@ -882,6 +899,9 @@ def main(argv: Sequence[str] | None = None) -> None:
         print(f"\n{scenario_name}:")
         for policy, summary in summaries.items():
             print(f"  {policy:12s}: reward={summary['total_reward']:8.2f}")
+
+    if args.save_residuals is not None:
+        ResidualCollectorPolicy.save_global(str(args.save_residuals))
 
     print(f"\nAll results saved to: {args.results_dir}")
 

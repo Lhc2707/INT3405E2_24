@@ -1,0 +1,566 @@
+{
+  "steps": 1440,
+  "wall_s": 374.4,
+  "results": [
+    {
+      "scenario": "building_train_1/atlanta_2",
+      "nz": 39,
+      "na": 4,
+      "steps": 1440,
+      "elapsed_s": 305.6,
+      "guarded_steps": 0,
+      "total_loss": 1.0030896959506208,
+      "kaggle_per_step": 0.0006965900666323756,
+      "components_per_step": {
+        "prod": 1.920453539220545e-05,
+        "elec": 0.0006006581437987433,
+        "gas": 7.672738764223404e-05,
+        "fan": 0.0004400269544345082,
+        "chill": 0.00016051835034676146,
+        "pump": 1.1283901747338063e-07
+      },
+      "components_pct": {
+        "prod": 2.7569350055547974,
+        "elec": 86.22835331295927,
+        "gas": 11.014711710313092
+      },
+      "A_ahu_gating": {
+        "ahu_on_marginal_pct": 16.50526315789474,
+        "marginal_energy_pct_of_total": 5.831455099771286,
+        "marginal_gas_pct_of_gas": 0.7140662212308501,
+        "oa_tax_pct_of_total": 9.485056331110032,
+        "oa_tax_per_step": 6.607196021699774e-05,
+        "marginal_energy_per_step": 4.062133696513387e-05,
+        "net_1step_arbitrage_per_step": 1.1872635172512864e-05,
+        "net_1step_arbitrage_pct": 1.704393407432643
+      },
+      "B_mpc_storage": {
+        "peak_12_19_pct_of_elec": 68.8029672164034,
+        "peak_12_19_pct_of_total": 59.32766566115987,
+        "peak_12_19_per_step": 0.00041327062576050654,
+        "peak_chill_per_step": 0.00014112532274758186,
+        "mid_06_12_per_step": 0.00018552490130928928,
+        "off_19_06_per_step": 1.862616728947595e-06,
+        "mean_noon_unused_band_k": 2.0214491624098514,
+        "est_shift_savings_per_step": 7.135609082183513e-05,
+        "est_shift_savings_pct": 10.243627384295333
+      },
+      "C_schedule_occupancy": {
+        "empty_bldg_energy_pct": 1.1355764977079577,
+        "empty_bldg_per_step": 7.91031308204546e-06,
+        "empty_ahu_steps": 30,
+        "empty_ahu_energy_pct": 1.5799380953732067,
+        "empty_ahu_per_step": 1.1005691831310507e-05,
+        "unocc_zone_active_pct": 9.164921284936028,
+        "unocc_zone_active_per_step": 6.384193128554064e-05,
+        "unocc_zone_am_per_step": 2.4400488025166543e-05,
+        "unocc_zone_pm_per_step": 3.94414432603741e-05,
+        "total_occ_waste_pct": 10.744859380309235,
+        "total_occ_waste_per_step": 7.484762311685115e-05
+      },
+      "D_boundary_tank_pump": {
+        "prod_morning_per_step": 1.4126129996535992e-05,
+        "prod_midday_per_step": 5.078405395669471e-06,
+        "prod_evening_per_step": 0.0,
+        "prod_cold_per_step": 1.1907144104123767e-05,
+        "prod_hot_per_step": 7.2973912880816925e-06,
+        "tank_diss_per_step": 5.730811052566366e-05,
+        "shared_pump_excess_per_step": 0.0,
+        "eod_stranded_tank_kwh": 44.7,
+        "residual_total_pct": 6.1413717060575035,
+        "residual_total_per_step": 4.2780185259367824e-05
+      },
+      "night_flush_ahu_steps": 0
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "nz": 85,
+      "na": 9,
+      "steps": 1440,
+      "elapsed_s": 363.7,
+      "guarded_steps": 0,
+      "total_loss": 8.761120223236503,
+      "kaggle_per_step": 0.006084111266136461,
+      "components_per_step": {
+        "prod": 4.260338480948238e-05,
+        "elec": 0.00040104667944758344,
+        "gas": 0.005640461208729807,
+        "fan": 0.0003566848998655337,
+        "chill": 2.200125972742188e-06,
+        "pump": 4.21616536093074e-05
+      },
+      "components_pct": {
+        "prod": 0.7002400670515092,
+        "elec": 6.59170521222661,
+        "gas": 92.708054833317
+      },
+      "A_ahu_gating": {
+        "ahu_on_marginal_pct": 1.2974051896207586,
+        "marginal_energy_pct_of_total": 0.19293475833077722,
+        "marginal_gas_pct_of_gas": 0.16144568210886104,
+        "oa_tax_pct_of_total": 44.566586270848994,
+        "oa_tax_per_step": 0.002711480696237149,
+        "marginal_energy_per_step": 1.173836536789597e-05,
+        "net_1step_arbitrage_per_step": 2.258313063340106e-06,
+        "net_1step_arbitrage_pct": 0.03711820781302348
+      },
+      "B_mpc_storage": {
+        "peak_12_19_pct_of_elec": 37.87817809600382,
+        "peak_12_19_pct_of_total": 2.496817839850762,
+        "peak_12_19_per_step": 0.00015190917548926522,
+        "peak_chill_per_step": 5.826673884217415e-08,
+        "mid_06_12_per_step": 0.00018248680647804747,
+        "off_19_06_per_step": 6.665069748027065e-05,
+        "mean_noon_unused_band_k": 0.0,
+        "est_shift_savings_per_step": 1.7422376550964668e-05,
+        "est_shift_savings_pct": 0.2863586116173751
+      },
+      "C_schedule_occupancy": {
+        "empty_bldg_energy_pct": 25.738775847112297,
+        "empty_bldg_per_step": 0.0015659757610797694,
+        "empty_ahu_steps": 89,
+        "empty_ahu_energy_pct": 3.1254140067704035,
+        "empty_ahu_per_step": 0.00019015366569932507,
+        "unocc_zone_active_pct": 23.82009429942633,
+        "unocc_zone_active_per_step": 0.0014492410408757262,
+        "unocc_zone_am_per_step": 0.0011119485948203507,
+        "unocc_zone_pm_per_step": 0.00033729244605537357,
+        "total_occ_waste_pct": 26.945508306196732,
+        "total_occ_waste_per_step": 0.0016393947065750513
+      },
+      "D_boundary_tank_pump": {
+        "prod_morning_per_step": 2.1459095435905813e-05,
+        "prod_midday_per_step": 1.747168605053713e-05,
+        "prod_evening_per_step": 3.672603323039425e-06,
+        "prod_cold_per_step": 3.561301912502408e-05,
+        "prod_hot_per_step": 6.99036568445829e-06,
+        "tank_diss_per_step": 3.583391009292612e-05,
+        "shared_pump_excess_per_step": 1.921114445154242e-05,
+        "eod_stranded_tank_kwh": 13.9,
+        "residual_total_pct": 1.0233178772301939,
+        "residual_total_per_step": 6.225979825695071e-05
+      },
+      "night_flush_ahu_steps": 0
+    },
+    {
+      "scenario": "building_train_8/fairbanks_8",
+      "nz": 30,
+      "na": 3,
+      "steps": 1440,
+      "elapsed_s": 254.6,
+      "guarded_steps": 0,
+      "total_loss": 21.598199157509953,
+      "kaggle_per_step": 0.014998749414937469,
+      "components_per_step": {
+        "prod": 5.648379949985127e-05,
+        "elec": 0.0005310870166850121,
+        "gas": 0.014411178590657232,
+        "fan": 0.00044031534280810947,
+        "chill": 1.071172840614316e-06,
+        "pump": 8.970050103628872e-05
+      },
+      "components_pct": {
+        "prod": 0.37659006052596794,
+        "elec": 3.540875322285837,
+        "gas": 96.08253456321454
+      },
+      "A_ahu_gating": {
+        "ahu_on_marginal_pct": 0.0,
+        "marginal_energy_pct_of_total": 0.0,
+        "marginal_gas_pct_of_gas": 0.0,
+        "oa_tax_pct_of_total": 40.59026586710174,
+        "oa_tax_per_step": 0.006088032264263485,
+        "marginal_energy_per_step": 0.0,
+        "net_1step_arbitrage_per_step": 0.0,
+        "net_1step_arbitrage_pct": 0.0
+      },
+      "B_mpc_storage": {
+        "peak_12_19_pct_of_elec": 28.81141880654947,
+        "peak_12_19_pct_of_total": 1.0201764185215307,
+        "peak_12_19_per_step": 0.00015301370460432808,
+        "peak_chill_per_step": 2.599222367898558e-09,
+        "mid_06_12_per_step": 0.00026433162284755313,
+        "off_19_06_per_step": 0.00011374168923313089,
+        "mean_noon_unused_band_k": 0.0,
+        "est_shift_savings_per_step": 1.58541440942388e-05,
+        "est_shift_savings_pct": 0.10570310667667686
+      },
+      "C_schedule_occupancy": {
+        "empty_bldg_energy_pct": 24.46782837414367,
+        "empty_bldg_per_step": 0.003669868265114778,
+        "empty_ahu_steps": 18,
+        "empty_ahu_energy_pct": 1.906220536691279,
+        "empty_ahu_per_step": 0.00028590924159440105,
+        "unocc_zone_active_pct": 26.664931081574032,
+        "unocc_zone_active_per_step": 0.003999406194591064,
+        "unocc_zone_am_per_step": 0.0026789537201636245,
+        "unocc_zone_pm_per_step": 0.0013204524744274417,
+        "total_occ_waste_pct": 28.57115161826531,
+        "total_occ_waste_per_step": 0.004285315436185465
+      },
+      "D_boundary_tank_pump": {
+        "prod_morning_per_step": 3.2240231181882946e-05,
+        "prod_midday_per_step": 2.224554495968552e-05,
+        "prod_evening_per_step": 1.9980233582828078e-06,
+        "prod_cold_per_step": 5.648379949985127e-05,
+        "prod_hot_per_step": 0.0,
+        "tank_diss_per_step": 0.00011963306081185861,
+        "shared_pump_excess_per_step": 2.5139839399952152e-05,
+        "eod_stranded_tank_kwh": 13.8,
+        "residual_total_pct": 0.7946970847272079,
+        "residual_total_per_step": 0.00011919462434604722
+      },
+      "night_flush_ahu_steps": 0
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "nz": 54,
+      "na": 6,
+      "steps": 1440,
+      "elapsed_s": 332.3,
+      "guarded_steps": 0,
+      "total_loss": 1.473457696440164,
+      "kaggle_per_step": 0.0010232345114167805,
+      "components_per_step": {
+        "prod": 9.929941395985982e-06,
+        "elec": 0.0009768357959106658,
+        "gas": 3.646877461247516e-05,
+        "fan": 0.0004833841868914413,
+        "chill": 0.0004933819297127035,
+        "pump": 6.967930652098144e-08
+      },
+      "components_pct": {
+        "prod": 0.9704462940989829,
+        "elec": 95.4654856742595,
+        "gas": 3.564068080735484
+      },
+      "A_ahu_gating": {
+        "ahu_on_marginal_pct": 10.006830601092895,
+        "marginal_energy_pct_of_total": 4.404075642190045,
+        "marginal_gas_pct_of_gas": 3.78254272371276,
+        "oa_tax_pct_of_total": 6.475136615194671,
+        "oa_tax_per_step": 6.625583250805626e-05,
+        "marginal_energy_per_step": 4.5064021879788746e-05,
+        "net_1step_arbitrage_per_step": 5.900632554601367e-06,
+        "net_1step_arbitrage_pct": 0.5766647321571761
+      },
+      "B_mpc_storage": {
+        "peak_12_19_pct_of_elec": 64.894348123691,
+        "peak_12_19_pct_of_total": 61.95170461142632,
+        "peak_12_19_per_step": 0.0006339112219950953,
+        "peak_chill_per_step": 0.0003767764451932683,
+        "mid_06_12_per_step": 0.00031395803727134815,
+        "off_19_06_per_step": 2.8966536644222434e-05,
+        "mean_noon_unused_band_k": 2.6975032665111485,
+        "est_shift_savings_per_step": 0.00013558217353992896,
+        "est_shift_savings_pct": 13.250351901462015
+      },
+      "C_schedule_occupancy": {
+        "empty_bldg_energy_pct": 5.865761258481275,
+        "empty_bldg_per_step": 6.002049355409567e-05,
+        "empty_ahu_steps": 237,
+        "empty_ahu_energy_pct": 9.901589584809255,
+        "empty_ahu_per_step": 0.00010131648181061781,
+        "unocc_zone_active_pct": 14.477103726621545,
+        "unocc_zone_active_per_step": 0.0001481347215843965,
+        "unocc_zone_am_per_step": 5.084603889997684e-05,
+        "unocc_zone_pm_per_step": 9.728868268442002e-05,
+        "total_occ_waste_pct": 24.378693311430805,
+        "total_occ_waste_per_step": 0.00024945120339501435
+      },
+      "D_boundary_tank_pump": {
+        "prod_morning_per_step": 7.1745814833927105e-06,
+        "prod_midday_per_step": 2.743491965494135e-06,
+        "prod_evening_per_step": 1.1867947099138594e-08,
+        "prod_cold_per_step": 5.096016961067325e-06,
+        "prod_hot_per_step": 4.833924434918659e-06,
+        "tank_diss_per_step": 2.8473130509162877e-05,
+        "shared_pump_excess_per_step": 0.0,
+        "eod_stranded_tank_kwh": 6.2,
+        "residual_total_pct": 2.0936563853198003,
+        "residual_total_per_step": 2.1423014685073288e-05
+      },
+      "night_flush_ahu_steps": 48
+    },
+    {
+      "scenario": "building_train_8/phoenix_4",
+      "nz": 30,
+      "na": 3,
+      "steps": 1440,
+      "elapsed_s": 254.7,
+      "guarded_steps": 0,
+      "total_loss": 13.960589526221156,
+      "kaggle_per_step": 0.009694853837653582,
+      "components_per_step": {
+        "prod": 0.00014031224782544405,
+        "elec": 0.009554541590426518,
+        "gas": 0.0,
+        "fan": 0.0005083833943993059,
+        "chill": 0.009046158196027212,
+        "pump": 0.0
+      },
+      "components_pct": {
+        "prod": 1.4472858505662982,
+        "elec": 98.55271415560586,
+        "gas": 0.0
+      },
+      "A_ahu_gating": {
+        "ahu_on_marginal_pct": 0.0,
+        "marginal_energy_pct_of_total": 0.0,
+        "marginal_gas_pct_of_gas": 0.0,
+        "oa_tax_pct_of_total": 20.352158500224064,
+        "oa_tax_per_step": 0.0019731120194043123,
+        "marginal_energy_per_step": 0.0,
+        "net_1step_arbitrage_per_step": 0.0,
+        "net_1step_arbitrage_pct": 0.0
+      },
+      "B_mpc_storage": {
+        "peak_12_19_pct_of_elec": 48.58279579732639,
+        "peak_12_19_pct_of_total": 47.879663870940774,
+        "peak_12_19_per_step": 0.004641863430247536,
+        "peak_chill_per_step": 0.004417394267829312,
+        "mid_06_12_per_step": 0.0044937440688852335,
+        "off_19_06_per_step": 0.00041893409129375135,
+        "mean_noon_unused_band_k": 2.970820109049484,
+        "est_shift_savings_per_step": 0.0012631332869951408,
+        "est_shift_savings_pct": 13.028904903024856
+      },
+      "C_schedule_occupancy": {
+        "empty_bldg_energy_pct": 4.321200693781113,
+        "empty_bldg_per_step": 0.00041893409129375135,
+        "empty_ahu_steps": 18,
+        "empty_ahu_energy_pct": 1.0942549811111937,
+        "empty_ahu_per_step": 0.00010608642102997403,
+        "unocc_zone_active_pct": 18.16710583337293,
+        "unocc_zone_active_per_step": 0.0017612743570773431,
+        "unocc_zone_am_per_step": 0.0008626268546159583,
+        "unocc_zone_pm_per_step": 0.0008986475024613845,
+        "total_occ_waste_pct": 19.261360814484124,
+        "total_occ_waste_per_step": 0.0018673607781073173
+      },
+      "D_boundary_tank_pump": {
+        "prod_morning_per_step": 6.619639905693474e-05,
+        "prod_midday_per_step": 7.34195151442662e-05,
+        "prod_evening_per_step": 6.963336242430767e-07,
+        "prod_cold_per_step": 0.0,
+        "prod_hot_per_step": 0.00014031224782544405,
+        "tank_diss_per_step": 5.937020075892391e-05,
+        "shared_pump_excess_per_step": 0.0,
+        "eod_stranded_tank_kwh": 143.9,
+        "residual_total_pct": 0.9961762670989812,
+        "residual_total_per_step": 9.657783306063977e-05
+      },
+      "night_flush_ahu_steps": 0
+    },
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "nz": 39,
+      "na": 4,
+      "steps": 1440,
+      "elapsed_s": 304.7,
+      "guarded_steps": 0,
+      "total_loss": 57.11221558690886,
+      "kaggle_per_step": 0.03966126082424227,
+      "components_per_step": {
+        "prod": 6.611051881823946e-05,
+        "elec": 0.0011189742300474845,
+        "gas": 0.03847617611499616,
+        "fan": 0.0008670316637980349,
+        "chill": 6.079238837136727e-08,
+        "pump": 0.0002518817738610781
+      },
+      "components_pct": {
+        "prod": 0.16668789000734574,
+        "elec": 2.821327932579316,
+        "gas": 97.01198427730833
+      },
+      "A_ahu_gating": {
+        "ahu_on_marginal_pct": 0.0,
+        "marginal_energy_pct_of_total": 0.0,
+        "marginal_gas_pct_of_gas": 0.0,
+        "oa_tax_pct_of_total": 51.46186972427141,
+        "oa_tax_per_step": 0.020410426376375048,
+        "marginal_energy_per_step": 0.0,
+        "net_1step_arbitrage_per_step": 0.0,
+        "net_1step_arbitrage_pct": 0.0
+      },
+      "B_mpc_storage": {
+        "peak_12_19_pct_of_elec": 24.789158199287684,
+        "peak_12_19_pct_of_total": 0.6993834445277792,
+        "peak_12_19_per_step": 0.00027738429209573224,
+        "peak_chill_per_step": 0.0,
+        "mid_06_12_per_step": 0.0006260026978548879,
+        "off_19_06_per_step": 0.00021558724009686431,
+        "mean_noon_unused_band_k": 0.0,
+        "est_shift_savings_per_step": 2.65808630562866e-05,
+        "est_shift_savings_pct": 0.06701971269667631
+      },
+      "C_schedule_occupancy": {
+        "empty_bldg_energy_pct": 18.88838739789468,
+        "empty_bldg_per_step": 0.007491372591372315,
+        "empty_ahu_steps": 27,
+        "empty_ahu_energy_pct": 1.969459034036151,
+        "empty_ahu_per_step": 0.0007811122843156802,
+        "unocc_zone_active_pct": 24.219150759830733,
+        "unocc_zone_active_per_step": 0.00960562055227292,
+        "unocc_zone_am_per_step": 0.005771845490638185,
+        "unocc_zone_pm_per_step": 0.003833775061634717,
+        "total_occ_waste_pct": 26.188609793866885,
+        "total_occ_waste_per_step": 0.0103867328365886
+      },
+      "D_boundary_tank_pump": {
+        "prod_morning_per_step": 5.666845333810973e-05,
+        "prod_midday_per_step": 9.275426784635478e-06,
+        "prod_evening_per_step": 1.6663869549423302e-07,
+        "prod_cold_per_step": 6.611051881823946e-05,
+        "prod_hot_per_step": 0.0,
+        "tank_diss_per_step": 0.00016117923742864406,
+        "shared_pump_excess_per_step": 0.00013304898315732316,
+        "eod_stranded_tank_kwh": 227.4,
+        "residual_total_pct": 0.6819593938373406,
+        "residual_total_per_step": 0.0002704736939052492
+      },
+      "night_flush_ahu_steps": 0
+    },
+    {
+      "scenario": "building_train_5/singapore_4",
+      "nz": 79,
+      "na": 8,
+      "steps": 1440,
+      "elapsed_s": 336.3,
+      "guarded_steps": 0,
+      "total_loss": 8.197353213094175,
+      "kaggle_per_step": 0.005692606397982066,
+      "components_per_step": {
+        "prod": 0.00012489993592261332,
+        "elec": 0.005567706453600257,
+        "gas": 0.0,
+        "fan": 0.0003257352135792916,
+        "chill": 0.0052419712400209656,
+        "pump": 0.0
+      },
+      "components_pct": {
+        "prod": 2.19407292882375,
+        "elec": 97.80592692257655,
+        "gas": 0.0
+      },
+      "A_ahu_gating": {
+        "ahu_on_marginal_pct": 0.0,
+        "marginal_energy_pct_of_total": 0.0,
+        "marginal_gas_pct_of_gas": 0.0,
+        "oa_tax_pct_of_total": 12.834493859346699,
+        "oa_tax_per_step": 0.0007306172185857856,
+        "marginal_energy_per_step": 0.0,
+        "net_1step_arbitrage_per_step": 0.0,
+        "net_1step_arbitrage_pct": 0.0
+      },
+      "B_mpc_storage": {
+        "peak_12_19_pct_of_elec": 50.263690336964714,
+        "peak_12_19_pct_of_total": 49.160868239561886,
+        "peak_12_19_per_step": 0.002798534730708833,
+        "peak_chill_per_step": 0.0026341317667403622,
+        "mid_06_12_per_step": 0.0026961008985397572,
+        "off_19_06_per_step": 7.307082435166429e-05,
+        "mean_noon_unused_band_k": 2.9518738758714846,
+        "est_shift_savings_per_step": 0.0007567920414716118,
+        "est_shift_savings_pct": 13.294297700608317
+      },
+      "C_schedule_occupancy": {
+        "empty_bldg_energy_pct": 1.2836092862061685,
+        "empty_bldg_per_step": 7.307082435166429e-05,
+        "empty_ahu_steps": 59,
+        "empty_ahu_energy_pct": 1.0394005704921343,
+        "empty_ahu_per_step": 5.916898337649734e-05,
+        "unocc_zone_active_pct": 10.187544189198793,
+        "unocc_zone_active_per_step": 0.0005799367923115806,
+        "unocc_zone_am_per_step": 0.00026701528255328974,
+        "unocc_zone_pm_per_step": 0.00031292150975829154,
+        "total_occ_waste_pct": 11.226944759690927,
+        "total_occ_waste_per_step": 0.000639105775688078
+      },
+      "D_boundary_tank_pump": {
+        "prod_morning_per_step": 8.910507477670156e-05,
+        "prod_midday_per_step": 3.57948611459117e-05,
+        "prod_evening_per_step": 0.0,
+        "prod_cold_per_step": 0.0,
+        "prod_hot_per_step": 0.00012489993592261332,
+        "tank_diss_per_step": 2.549453481910284e-05,
+        "shared_pump_excess_per_step": 0.0,
+        "eod_stranded_tank_kwh": 135.7,
+        "residual_total_pct": 1.7892040142167205,
+        "residual_total_per_step": 0.00010185234218625299
+      },
+      "night_flush_ahu_steps": 0
+    },
+    {
+      "scenario": "building_train_7/atlanta_8",
+      "nz": 36,
+      "na": 4,
+      "steps": 1440,
+      "elapsed_s": 263.8,
+      "guarded_steps": 0,
+      "total_loss": 8.067766246327665,
+      "kaggle_per_step": 0.005602615448838656,
+      "components_per_step": {
+        "prod": 0.00030409199119631577,
+        "elec": 0.00031912688450349246,
+        "gas": 0.004979396589147299,
+        "fan": 0.0002916719278801662,
+        "chill": 2.5150873308077012e-06,
+        "pump": 2.4939869292518515e-05
+      },
+      "components_pct": {
+        "prod": 5.427679161155881,
+        "elec": 5.696034065119408,
+        "gas": 88.87628705945647
+      },
+      "A_ahu_gating": {
+        "ahu_on_marginal_pct": 5.596868884540117,
+        "marginal_energy_pct_of_total": 0.5108878855225661,
+        "marginal_gas_pct_of_gas": 0.37260617558641695,
+        "oa_tax_pct_of_total": 25.49847793118433,
+        "oa_tax_per_step": 0.0014285816637912487,
+        "marginal_energy_per_step": 2.8623083600532442e-05,
+        "net_1step_arbitrage_per_step": 1.3759431512719479e-05,
+        "net_1step_arbitrage_pct": 0.2455894329776215
+      },
+      "B_mpc_storage": {
+        "peak_12_19_pct_of_elec": 37.49142734385148,
+        "peak_12_19_pct_of_total": 2.1355244730052725,
+        "peak_12_19_per_step": 0.0001196452240383237,
+        "peak_chill_per_step": 5.183221658403895e-07,
+        "mid_06_12_per_step": 0.00016869138624739597,
+        "off_19_06_per_step": 3.0790274217772745e-05,
+        "mean_noon_unused_band_k": 0.0,
+        "est_shift_savings_per_step": 1.3938775393594833e-05,
+        "est_shift_savings_pct": 0.24879050723504761
+      },
+      "C_schedule_occupancy": {
+        "empty_bldg_energy_pct": 24.43208235972022,
+        "empty_bldg_per_step": 0.0013688356207586692,
+        "empty_ahu_steps": 132,
+        "empty_ahu_energy_pct": 5.582060571553508,
+        "empty_ahu_per_step": 0.00031274138794538817,
+        "unocc_zone_active_pct": 30.134382305373496,
+        "unocc_zone_active_per_step": 0.001688313558452958,
+        "unocc_zone_am_per_step": 0.0013777892036526834,
+        "unocc_zone_pm_per_step": 0.00031052435480027093,
+        "total_occ_waste_pct": 35.716442876927005,
+        "total_occ_waste_per_step": 0.0020010549463983464
+      },
+      "D_boundary_tank_pump": {
+        "prod_morning_per_step": 0.00016949938814226094,
+        "prod_midday_per_step": 0.00010894461293650204,
+        "prod_evening_per_step": 2.5647990117552888e-05,
+        "prod_cold_per_step": 0.00029851509991211093,
+        "prod_hot_per_step": 5.576891284204795e-06,
+        "tank_diss_per_step": 6.381293552049426e-05,
+        "shared_pump_excess_per_step": 3.819130612046959e-06,
+        "eod_stranded_tank_kwh": 13.9,
+        "residual_total_pct": 4.120807125535711,
+        "residual_total_per_step": 0.0002308729766321079
+      },
+      "night_flush_ahu_steps": 0
+    }
+  ]
+}
