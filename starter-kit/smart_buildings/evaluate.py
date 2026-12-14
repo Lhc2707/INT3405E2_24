@@ -15,6 +15,7 @@ with SimulationTracker, and saves results under ``smart_buildings/results``.
 """
 
 from __future__ import annotations
+from airflow_policy import AirflowAwarePolicy
 from my_policy import OptimizedHeatBalancePolicy
 from hybrid_policy import HybridHeatBalancePolicy
 from collect_residuals import ResidualCollectorPolicy
@@ -91,6 +92,7 @@ from smart_buildings.smart_control.utils.scenario_generator import (
 #
 # There is no learned baseline, and no policy here requires torch.
 POLICY_MAP: dict[str, type[Any]] = {
+    "airflow": AirflowAwarePolicy,
     "collector": ResidualCollectorPolicy,
     "hybrid": HybridHeatBalancePolicy,
     "my_policy": OptimizedHeatBalancePolicy,

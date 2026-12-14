@@ -55,6 +55,10 @@ class OptimizedHeatBalancePolicy:
     SETPOINTS = np.array([285.0, 286.5, 288.0, 289.5, 291.0, 293.0, 295.0, 297.0, 299.5, 302.0, 305.0])
     RECIRCULATIONS = np.array([0.70, 0.60, 0.50, 0.40, 0.30, 0.20, 0.10, 0.0])
 
+    FINE_P_SCALES = np.array([0.75, 0.88, 1.0, 1.12, 1.25])
+    FINE_S_OFFSETS = np.array([-1.2, -0.5, 0.0, 0.5, 1.2])
+    FINE_R_OFFSETS = np.array([-0.08, -0.04, 0.0, 0.04, 0.08])
+
     OCC_ENABLED = True
     OCC_ONE = (0.62, 1.50)
     OCC_TWO_TOLERANCE = 0.42
@@ -411,31 +415,7 @@ class OptimizedHeatBalancePolicy:
             return np.minimum(low, comfort_low), np.maximum(high, comfort_high), now, True
         return idle_low, idle_high, now, False
 
-    def _dispatch(self, group, temp, low, high, load, mass, outside, water, max_flow, engaged):
-        gain = self.gain[group]
-        tie = self.coupling[group]
-        pull = load + tie * mass
-        need_low = (low - temp) / gain + tie * low - pull
-        need_high = (high - temp) / gain + tie * high - pull
-        floating = (temp + gain * pull) / (1.0 + gain * tie)
-        miss_off = np.maximum(low - floating, 0.0) + np.maximum(floating - high, 0.0)
-        cost_off = self.COMFORT_W_PER_K * float(miss_off.sum())
-        off = {
-            "run": 0,
-            "pressure": 0.0,
-            "setpoint": 305.0,
-            "recirc": self.RECIRCULATION_CAP,
-            "damper": np.full(group.size, self.DAMPER_FLOOR),
-            "conductance": np.zeros(group.size),
-            "supply": np.full(group.size, outside),
-            "coil": np.zeros(group.size),
-            "miss": float(miss_off.sum()),
-        }
-        if cost_off <= 0.0 or not engaged:
-            return off
-        weights = self.last_flow[group]
-        back = float(np.sum(weights * temp) / max(np.sum(weights), 1e-9))
-        p, s, r = self.grid_p, self.grid_s, self.grid_r
+    def _eval_grid(self, p, s, r, temp, low, high, gain, tie, pull, need_low, need_high, back, outside, water, max_flow):
         mixed = r * back + (1.0 - r) * outside
         supply = np.minimum(s, mixed)[:, None]
         full = self.AIR_WK * max_flow[None, :] * np.sqrt(p / self.DESIGN_PRESSURE)[:, None]
@@ -484,18 +464,85 @@ class OptimizedHeatBalancePolicy:
             + self.COMFORT_W_PER_K * miss.sum(axis=1)
         )
         best = int(np.argmin(cost))
-        if cost_off <= cost[best]:
+        return (
+            best,
+            float(cost[best]),
+            full[best],
+            conductance[best],
+            float(supply[best, 0]),
+            coil[best],
+            float(miss[best].sum()),
+        )
+
+    def _dispatch(self, group, temp, low, high, load, mass, outside, water, max_flow, engaged):
+        gain = self.gain[group]
+        tie = self.coupling[group]
+        pull = load + tie * mass
+        need_low = (low - temp) / gain + tie * low - pull
+        need_high = (high - temp) / gain + tie * high - pull
+        floating = (temp + gain * pull) / (1.0 + gain * tie)
+        miss_off = np.maximum(low - floating, 0.0) + np.maximum(floating - high, 0.0)
+        cost_off = self.COMFORT_W_PER_K * float(miss_off.sum())
+        off = {
+            "run": 0,
+            "pressure": 0.0,
+            "setpoint": 305.0,
+            "recirc": self.RECIRCULATION_CAP,
+            "damper": np.full(group.size, self.DAMPER_FLOOR),
+            "conductance": np.zeros(group.size),
+            "supply": np.full(group.size, outside),
+            "coil": np.zeros(group.size),
+            "miss": float(miss_off.sum()),
+        }
+        if cost_off <= 0.0 or not engaged:
+            return off
+
+        weights = self.last_flow[group]
+        back = float(np.sum(weights * temp) / max(np.sum(weights), 1e-9))
+
+        # Stage 1: Coarse global search
+        c_best, c_cost, c_full, c_cond, c_sup, c_coil, c_miss = self._eval_grid(
+            self.grid_p, self.grid_s, self.grid_r,
+            temp, low, high, gain, tie, pull, need_low, need_high,
+            back, outside, water, max_flow,
+        )
+        p0 = float(self.grid_p[c_best])
+        s0 = float(self.grid_s[c_best])
+        r0 = float(self.grid_r[c_best])
+
+        # Stage 2: Fine local refinement around coarse optimum
+        p_fine = np.unique(np.clip(p0 * self.FINE_P_SCALES, self.PRESSURE_FLOOR, self.DESIGN_PRESSURE))
+        s_fine = np.unique(np.clip(s0 + self.FINE_S_OFFSETS, 285.0, 305.0))
+        r_fine = np.unique(np.clip(r0 + self.FINE_R_OFFSETS, 0.0, self.RECIRCULATION_CAP))
+        fp, fs, fr = np.meshgrid(p_fine, s_fine, r_fine, indexing="ij")
+        fp, fs, fr = fp.ravel(), fs.ravel(), fr.ravel()
+        f_best, f_cost, f_full, f_cond, f_sup, f_coil, f_miss = self._eval_grid(
+            fp, fs, fr,
+            temp, low, high, gain, tie, pull, need_low, need_high,
+            back, outside, water, max_flow,
+        )
+
+        if f_cost < c_cost:
+            best_cost = f_cost
+            best_p, best_s, best_r = float(fp[f_best]), float(fs[f_best]), float(fr[f_best])
+            best_full, best_cond, best_sup, best_coil, best_miss = f_full, f_cond, f_sup, f_coil, f_miss
+        else:
+            best_cost = c_cost
+            best_p, best_s, best_r = p0, s0, r0
+            best_full, best_cond, best_sup, best_coil, best_miss = c_full, c_cond, c_sup, c_coil, c_miss
+
+        if cost_off <= best_cost:
             return off
         return {
             "run": 1,
-            "pressure": float(p[best]),
-            "setpoint": float(s[best]),
-            "recirc": float(r[best]),
-            "damper": np.clip(conductance[best] / np.maximum(full[best], 1e-9), self.DAMPER_FLOOR, 1.0),
-            "conductance": conductance[best],
-            "supply": np.full(group.size, float(supply[best, 0])),
-            "coil": coil[best],
-            "miss": float(miss[best].sum()),
+            "pressure": best_p,
+            "setpoint": best_s,
+            "recirc": best_r,
+            "damper": np.clip(best_cond / np.maximum(best_full, 1e-9), self.DAMPER_FLOOR, 1.0),
+            "conductance": best_cond,
+            "supply": np.full(group.size, best_sup),
+            "coil": best_coil,
+            "miss": best_miss,
         }
 
     def get_action(self, obs):

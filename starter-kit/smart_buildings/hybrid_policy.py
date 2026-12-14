@@ -13,7 +13,7 @@ class HybridHeatBalancePolicy(OptimizedHeatBalancePolicy):
     """Kết hợp mô hình cân bằng nhiệt vật lý với mạng Residual MLP đã huấn luyện."""
 
     name = "hybrid_heat_balance_dispatch"
-    RESIDUAL_SCALE = 1.0  # Hệ số điều tiết độ lớn phần bù trong khoảng [0.0, 1.0]
+    RESIDUAL_SCALE = 0.5
 
     def __init__(self, building_meta_data, action_spec=None):
         self._load_mlp_weights()
@@ -51,7 +51,6 @@ class HybridHeatBalancePolicy(OptimizedHeatBalancePolicy):
     def reset(self):
         super().reset()
         self._last_raw_error = np.zeros(self.nz, dtype=np.float32)
-        self._last_delta_q = np.zeros(self.nz, dtype=np.float64)
 
     def _extract_zone_features(self, obs, reading, hour, day):
         t_mid = 0.5 * (self.comfort[0] + self.comfort[1])
@@ -135,14 +134,14 @@ class HybridHeatBalancePolicy(OptimizedHeatBalancePolicy):
         now_flag = bool(obs[self.now_col] > 0.5) if self.now_col is not None else True
         estimate = reading
         if self.applied:
-            prev_load = self._mode_load(self.applied[-1][3]) + self._last_delta_q
+            prev_load = self._mode_load(self.applied[-1][3])
             estimate = self._step_model(reading, self.applied[-1], prev_load)
             estimate = np.clip(estimate, reading - 6.0, reading + 6.0)
 
         mass_now = self.mass + self.MASS_RATE * (estimate - self.mass)
         low, high, now, engaged = self._targets(obs, estimate, hour, day)
+        # Apply the learned load correction once when evaluating HVAC commands.
         load = self._mode_load(now_flag) + delta_q_res
-        self._last_delta_q = delta_q_res
         self.debug = (estimate.copy(), low.copy(), high.copy(), reading.copy())
 
         outside = np.array([
