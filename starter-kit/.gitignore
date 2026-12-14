@@ -44,3 +44,6 @@ smart_buildings/test_scenarios/
 /train_residuals.npz
 /val_residuals.npz
 /residual_mlp_weights.npz
+checkpoints_v5*/
+checkpoints_v8*/
+*.pt

@@ -15,10 +15,6 @@ with SimulationTracker, and saves results under ``smart_buildings/results``.
 """
 
 from __future__ import annotations
-from airflow_policy import AirflowAwarePolicy
-from my_policy import OptimizedHeatBalancePolicy
-from hybrid_policy import HybridHeatBalancePolicy
-from collect_residuals import ResidualCollectorPolicy
 import argparse
 import glob
 import json
@@ -34,6 +30,13 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
+# These policy modules also support direct execution by the experiment scripts.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from airflow_policy import AirflowAwarePolicy
+from collect_residuals import ResidualCollectorPolicy
+from hybrid_policy import HybridHeatBalancePolicy
+from my_policy import OptimizedHeatBalancePolicy, SupervisoryHybridPolicy
 
 import gin
 import matplotlib.pyplot as plt
@@ -96,6 +99,8 @@ POLICY_MAP: dict[str, type[Any]] = {
     "collector": ResidualCollectorPolicy,
     "hybrid": HybridHeatBalancePolicy,
     "my_policy": OptimizedHeatBalancePolicy,
+    "baseline_physics": OptimizedHeatBalancePolicy,
+    "supervisory_hybrid_rl": SupervisoryHybridPolicy,
     "transfer": TransferPolicy,
     "bang_bang": BangBangPolicy,
     "fixed_setpoint": FixedSetpointPolicy,

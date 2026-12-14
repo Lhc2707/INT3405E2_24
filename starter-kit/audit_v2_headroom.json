@@ -1,0 +1,645 @@
+[
+  {
+    "scenario": "building_train_1/atlanta_2",
+    "nz": 39,
+    "na": 4,
+    "steps": 864,
+    "elapsed_s": 45.29123115539551,
+    "m": {
+      "gas_steps": 0,
+      "gas_kwh": 0.0,
+      "coil_kwh": 0.0,
+      "useful_kwh": 0.0,
+      "vent_tax_kwh": 0.0,
+      "tdis_wsum": 0.0,
+      "tdis_w": 0.0,
+      "rh_vav_steps": 0,
+      "rh_near_cap": 0,
+      "flow_rh": 0.0,
+      "flow_rh_min": 0.0,
+      "on_zone_steps": 11015,
+      "floor_noneed_zone_steps": 7236,
+      "flow_total": 1086.9400915569352,
+      "flow_floor_noneed": 457.6448229796176,
+      "fan_kwh": 35.69899879341874,
+      "fan_floor_noneed_kwh": 14.042878693318816,
+      "vent_floor_noneed_kwh": 0.0,
+      "ahu_on": 1130,
+      "ahu_low": 1130,
+      "ahu_pfloor": 1130,
+      "ahu_allfloor": 189,
+      "ahu_pwm": 1130,
+      "fan_kwh_pwm": 35.69899879341874,
+      "ahu_on_comfort": 1106,
+      "ahu_on_off_hours": 24
+    },
+    "cusum": {
+      "win6": {
+        "lag": 3,
+        "0": [
+          -40.13237502969171,
+          102.46783895866218,
+          3686
+        ],
+        "1": [
+          9.201815491886755,
+          46.4008323024701,
+          4429
+        ],
+        "2": [
+          27.487609969453935,
+          45.781798862678116,
+          3975
+        ],
+        "snr01": 0.6202567231477916,
+        "acc01": 0.6335166766368802,
+        "snr12": 0.3967207696264435,
+        "acc12": 0.5785992550528181
+      },
+      "win12": {
+        "lag": 3,
+        "0": [
+          -75.90023920692398,
+          149.4606272234053,
+          3686
+        ],
+        "1": [
+          11.468997466524522,
+          92.7524045313949,
+          4429
+        ],
+        "2": [
+          56.045691833422424,
+          77.66833919745393,
+          3975
+        ],
+        "snr01": 0.702429826187785,
+        "acc01": 0.6560623961810428,
+        "snr12": 0.5210997490624066,
+        "acc12": 0.605842993080199
+      },
+      "cusum_day": {
+        "lag": 3,
+        "0": [
+          -252.10235991034233,
+          349.07637082667765,
+          3686
+        ],
+        "1": [
+          -178.25077125130343,
+          332.09362204869973,
+          4429
+        ],
+        "2": [
+          -69.92574115549975,
+          384.9632037900746,
+          3975
+        ],
+        "snr01": 0.2167701084081611,
+        "acc01": 0.5204143643599926,
+        "snr12": 0.301319998151704,
+        "acc12": 0.5731153872915931
+      }
+    },
+    "corr_w6_dO": 0.37187768940370025,
+    "guarded": 0,
+    "n_cont": 92,
+    "n_disc": 5,
+    "act_norm": {
+      "ahu_1_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_1_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_1_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_1_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_2_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_2_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_2_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_2_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_3_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_3_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_3_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_3_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_4_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_4_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_4_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_4_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "supply_water_temperature_setpoint": [
+        310.0,
+        350.0
+      ],
+      "differential_pressure_setpoint": [
+        0.0,
+        20.0
+      ],
+      "supply_air_damper_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "reheat_valve_percentage_command": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "scenario": "building_train_2/denver_8",
+    "nz": 85,
+    "na": 9,
+    "steps": 864,
+    "elapsed_s": 76.0299711227417,
+    "m": {
+      "gas_steps": 350,
+      "gas_kwh": 3298.713294596351,
+      "coil_kwh": 3236.4443126410683,
+      "useful_kwh": 2204.8893527537903,
+      "vent_tax_kwh": 2042.1792919131667,
+      "tdis_wsum": 545817.6798581533,
+      "tdis_w": 1785.0550488513327,
+      "rh_vav_steps": 13593,
+      "rh_near_cap": 7133,
+      "flow_rh": 1785.0550488513327,
+      "flow_rh_min": 1767.5216321538837,
+      "on_zone_steps": 28985,
+      "floor_noneed_zone_steps": 9796,
+      "flow_total": 3220.129502193246,
+      "flow_floor_noneed": 632.5508014428589,
+      "fan_kwh": 87.03291308144931,
+      "fan_floor_noneed_kwh": 16.471366783867428,
+      "vent_floor_noneed_kwh": 391.6940807121072,
+      "ahu_on": 3069,
+      "ahu_low": 3069,
+      "ahu_pfloor": 2924,
+      "ahu_allfloor": 0,
+      "ahu_pwm": 2924,
+      "fan_kwh_pwm": 69.58878500259569,
+      "ahu_on_comfort": 2808,
+      "ahu_on_off_hours": 261
+    },
+    "cusum": {
+      "win6": {
+        "lag": 0,
+        "0": [
+          44.262625376863376,
+          416.93050266254477,
+          8257
+        ],
+        "1": [
+          76.63977040606139,
+          304.0361736401116,
+          9045
+        ],
+        "2": [
+          53.50206397259255,
+          198.23779109447113,
+          9048
+        ],
+        "snr01": 0.08873464437219732,
+        "acc01": 0.5464711081868121,
+        "snr12": -0.0901535247154754,
+        "acc12": 0.47768186403672763
+      },
+      "win12": {
+        "lag": 0,
+        "0": [
+          -12.921730529491485,
+          787.9677717561598,
+          8257
+        ],
+        "1": [
+          140.99501484622618,
+          609.1571891143018,
+          9045
+        ],
+        "2": [
+          124.94686227445372,
+          425.30728800993944,
+          9048
+        ],
+        "snr01": 0.21855087202960574,
+        "acc01": 0.5821156151876897,
+        "snr12": -0.03054827722884526,
+        "acc12": 0.48596952241445296
+      },
+      "cusum_day": {
+        "lag": 3,
+        "0": [
+          12.71573435334775,
+          1332.4133981054658,
+          8280
+        ],
+        "1": [
+          511.15353088369045,
+          1141.6517025412934,
+          9031
+        ],
+        "2": [
+          648.306632964363,
+          1088.836535583594,
+          9039
+        ],
+        "snr01": 0.4017378004585408,
+        "acc01": 0.5629266704539437,
+        "snr12": 0.12294587901177319,
+        "acc12": 0.5167587190825509
+      }
+    },
+    "corr_w6_dO": 0.18501439745609644,
+    "guarded": 0,
+    "n_cont": 199,
+    "n_disc": 10,
+    "act_norm": {
+      "ahu_1_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_1_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_1_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_1_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_2_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_2_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_2_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_2_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_3_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_3_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_3_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_3_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_4_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_4_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_4_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_4_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_5_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_5_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_5_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_5_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_6_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_6_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_6_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_6_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_7_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_7_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_7_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_7_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_8_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_8_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_8_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_8_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_9_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_9_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_9_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_9_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "supply_water_temperature_setpoint": [
+        310.0,
+        350.0
+      ],
+      "differential_pressure_setpoint": [
+        0.0,
+        20.0
+      ],
+      "supply_air_damper_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "reheat_valve_percentage_command": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "scenario": "building_train_8/fairbanks_8",
+    "nz": 30,
+    "na": 3,
+    "steps": 864,
+    "elapsed_s": 28.268974542617798,
+    "m": {
+      "gas_steps": 350,
+      "gas_kwh": 2261.474215657551,
+      "coil_kwh": 2199.704504685195,
+      "useful_kwh": 1411.4138159688246,
+      "vent_tax_kwh": 919.2246010628501,
+      "tdis_wsum": 338918.3677616144,
+      "tdis_w": 1107.1214012221526,
+      "rh_vav_steps": 7839,
+      "rh_near_cap": 3724,
+      "flow_rh": 1107.1214012221526,
+      "flow_rh_min": 1096.7605628221465,
+      "on_zone_steps": 10230,
+      "floor_noneed_zone_steps": 3064,
+      "flow_total": 1259.9072876417006,
+      "flow_floor_noneed": 194.2773287650207,
+      "fan_kwh": 34.16764687482891,
+      "fan_floor_noneed_kwh": 4.717941593927258,
+      "vent_floor_noneed_kwh": 141.37753886095564,
+      "ahu_on": 1023,
+      "ahu_low": 1023,
+      "ahu_pfloor": 966,
+      "ahu_allfloor": 8,
+      "ahu_pwm": 966,
+      "fan_kwh_pwm": 25.308237322131266,
+      "ahu_on_comfort": 936,
+      "ahu_on_off_hours": 87
+    },
+    "cusum": {
+      "win6": {
+        "lag": 3,
+        "0": [
+          65.26634472603341,
+          719.2019816521465,
+          3103
+        ],
+        "1": [
+          103.59125530589591,
+          386.26715723074597,
+          3497
+        ],
+        "2": [
+          36.41287575356717,
+          195.27786655789578,
+          2700
+        ],
+        "snr01": 0.06639129217893053,
+        "acc01": 0.49816531659980917,
+        "snr12": -0.21949982387220682,
+        "acc12": 0.4650685772990606
+      },
+      "win12": {
+        "lag": 3,
+        "0": [
+          -51.09440699429791,
+          1325.7300861798929,
+          3103
+        ],
+        "1": [
+          144.61576188839646,
+          875.9477534011096,
+          3497
+        ],
+        "2": [
+          114.18788127684847,
+          438.6741074160925,
+          2700
+        ],
+        "snr01": 0.1741851199482047,
+        "acc01": 0.5456730510042631,
+        "snr12": -0.043925281723858796,
+        "acc12": 0.4810582615787077
+      },
+      "cusum_day": {
+        "lag": 3,
+        "0": [
+          -145.45086962583144,
+          1957.6173279009247,
+          3103
+        ],
+        "1": [
+          -6.450295663898773,
+          1942.0450389430448,
+          3497
+        ],
+        "2": [
+          617.1080738924184,
+          1822.7801154232152,
+          2700
+        ],
+        "snr01": 0.07128794887866968,
+        "acc01": 0.5199128832954834,
+        "snr12": 0.33108879992156887,
+        "acc12": 0.560636524428346
+      }
+    },
+    "corr_w6_dO": 0.1710961754858978,
+    "guarded": 0,
+    "n_cont": 71,
+    "n_disc": 4,
+    "act_norm": {
+      "ahu_1_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_1_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_1_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_1_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_2_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_2_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_2_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_2_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_3_supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "ahu_3_supply_air_temperature_setpoint": [
+        285.0,
+        305.0
+      ],
+      "ahu_3_supply_air_static_pressure_setpoint": [
+        0.0,
+        2000.0
+      ],
+      "ahu_3_recirculation_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "supervisor_run_command": [
+        0.0,
+        1.0
+      ],
+      "supply_water_temperature_setpoint": [
+        310.0,
+        350.0
+      ],
+      "differential_pressure_setpoint": [
+        0.0,
+        20.0
+      ],
+      "supply_air_damper_percentage_command": [
+        0.0,
+        1.0
+      ],
+      "reheat_valve_percentage_command": [
+        0.0,
+        1.0
+      ]
+    }
+  }
+]

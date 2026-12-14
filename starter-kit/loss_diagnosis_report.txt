@@ -1,0 +1,63 @@
+================================================================================================
+LOSS DECOMPOSITION & STRUCTURAL WASTE DIAGNOSIS REPORT (SupervisoryHybridPolicy, 8640 steps)
+================================================================================================
+
+1. PHAN RA DIEM PHAT THEO THANH PHAN (Reward Loss > 0 & % Tong Diem Mat)
+------------------------------------------------------------------------------------------------
+Scenario                     | Total   | Comfort      | ElecCost     | GasCost     | Carbon      
+------------------------------------------------------------------------------------------------
+building_train_1/atlanta_2   |  22.584 |  0.12 ( 0.5%) |  7.36 (32.6%) | 3.31 (14.7%) | 11.80 (52.2%)
+building_train_2/denver_8    |  30.706 |  0.17 ( 0.6%) |  2.73 ( 8.9%) | 7.02 (22.9%) | 20.78 (67.7%)
+building_train_8/fairbanks_8 | 176.924 |  1.31 ( 0.7%) |  5.39 ( 3.0%) | 42.07 (23.8%) | 128.14 (72.4%)
+building_train_4/phoenix_8   |   9.763 |  0.04 ( 0.4%) |  4.54 (46.5%) | 1.09 (11.2%) |  4.09 (41.9%)
+
+   Chi tiet Thiet bi (Cost + Carbon quy doi sang Reward Loss & kWh):
+------------------------------------------------------------------------------------------------
+Scenario                     | Fan (L / kWh)       | Chiller (L / kWh)     | Pump (L / kWh)   | Boiler Gas (L / kWh)  
+------------------------------------------------------------------------------------------------
+building_train_1/atlanta_2   |  3.62 /     529 |   5.45 /      790 | 0.06 /      9 |  13.33 /      4126
+building_train_2/denver_8    |  2.80 /     935 |   0.38 /      126 | 0.20 /     71 |  27.14 /     18567
+building_train_8/fairbanks_8 |  5.36 /     601 |   0.01 /        1 | 1.27 /    143 | 168.97 /     39110
+building_train_4/phoenix_8   |  3.66 /     817 |   1.99 /      437 | 0.01 /      4 |   4.06 /      1826
+
+2. PHAN RA DIEM MAT THEO 4 KHUNG THOI GIAN (Reward Loss & % Tong Diem Mat)
+------------------------------------------------------------------------------------------------
+Scenario                     | 1.Pre-cond     | 2.Work(Occ)    | 3.Leaving/Emp  | 4.Off/Wknd    
+------------------------------------------------------------------------------------------------
+building_train_1/atlanta_2   |  2.99 (13.2%) | 12.65 (56.0%) |  6.88 (30.5%) |  0.06 ( 0.3%)
+building_train_2/denver_8    |  9.96 (32.4%) | 16.12 (52.5%) |  4.61 (15.0%) |  0.01 ( 0.0%)
+building_train_8/fairbanks_8 | 59.32 (33.5%) | 83.78 (47.4%) | 33.70 (19.0%) |  0.13 ( 0.1%)
+building_train_4/phoenix_8   |  1.52 (15.5%) |  4.92 (50.4%) |  3.31 (33.9%) |  0.02 ( 0.2%)
+
+3. DO 4 LANG PHI CAU TRUC CUA LOI VAT LY
+------------------------------------------------------------------------------------------------
+
+[building_train_1/atlanta_2] (39 zones, 4 AHUs, total_reward=-22.5838, runtime=1255.3s)
+  (a) Dau da nhiet (Simultaneous Cool+Reheat): 108 steps (156 AHU-steps), Chiller=3.3 kWh, Reheat=163.2 kWh, RewardLoss=0.560 (2.5%)
+  (b) _sense() vo hieu hoa: day_off=0/21 ngay (0.0%), chua du 8 mau=0/21 ngay (0.0%), samples_cuoi=384, credited=705/1288
+      Tha troi phong trong: thuc te=6467 vs tiem nang sau roi phong=25809 (25.1%), tiem nang buoi chieu >=13h=26599
+  (c) HOT_WATER_BOOST (350 K): 19 lan kich hoat, 157 buoc, Gas=2034.4 kWh (49.3% tong gas), RewardLoss=6.656 (29.5%), Tank standing loss=118.5 kWh
+  (d) Tiem nang Night Flush (T_out < T_mass - 2K): 1331 buoc truoc 10 ngay lam mat cao (delta_T TB=7.84 K); tong off-hours thoa dieu kien=5008 buoc
+
+[building_train_2/denver_8] (85 zones, 9 AHUs, total_reward=-30.7055, runtime=1568.9s)
+  (a) Dau da nhiet (Simultaneous Cool+Reheat): 439 steps (854 AHU-steps), Chiller=9.5 kWh, Reheat=1491.8 kWh, RewardLoss=2.238 (7.3%)
+  (b) _sense() vo hieu hoa: day_off=0/19 ngay (0.0%), chua du 8 mau=0/19 ngay (0.0%), samples_cuoi=71, credited=750/2539
+      Tha troi phong trong: thuc te=4803 vs tiem nang sau roi phong=52243 (9.2%), tiem nang buoi chieu >=13h=65989
+  (c) HOT_WATER_BOOST (350 K): 212 lan kich hoat, 656 buoc, Gas=12995.5 kWh (70.0% tong gas), RewardLoss=19.138 (62.3%), Tank standing loss=191.1 kWh
+  (d) Tiem nang Night Flush (T_out < T_mass - 2K): 397 buoc truoc 3 ngay lam mat cao (delta_T TB=13.82 K); tong off-hours thoa dieu kien=5255 buoc
+
+[building_train_8/fairbanks_8] (30 zones, 3 AHUs, total_reward=-176.9242, runtime=991.1s)
+  (a) Dau da nhiet (Simultaneous Cool+Reheat): 49 steps (91 AHU-steps), Chiller=1.5 kWh, Reheat=719.2 kWh, RewardLoss=3.163 (1.8%)
+  (b) _sense() vo hieu hoa: day_off=0/20 ngay (0.0%), chua du 8 mau=0/20 ngay (0.0%), samples_cuoi=128, credited=245/940
+      Tha troi phong trong: thuc te=1210 vs tiem nang sau roi phong=19083 (6.3%), tiem nang buoi chieu >=13h=21454
+  (c) HOT_WATER_BOOST (350 K): 474 lan kich hoat, 979 buoc, Gas=23621.8 kWh (60.4% tong gas), RewardLoss=103.203 (58.3%), Tank standing loss=268.7 kWh
+  (d) Tiem nang Night Flush (T_out < T_mass - 2K): 0 buoc truoc 0 ngay lam mat cao (delta_T TB=0.00 K); tong off-hours thoa dieu kien=5364 buoc
+
+[building_train_4/phoenix_8] (54 zones, 6 AHUs, total_reward=-9.7631, runtime=1396.9s)
+  (a) Dau da nhiet (Simultaneous Cool+Reheat): 216 steps (280 AHU-steps), Chiller=1.2 kWh, Reheat=59.9 kWh, RewardLoss=0.140 (1.4%)
+  (b) _sense() vo hieu hoa: day_off=0/20 ngay (0.0%), chua du 8 mau=1/20 ngay (5.0%), samples_cuoi=189, credited=372/845
+      Tha troi phong trong: thuc te=16701 vs tiem nang sau roi phong=42009 (39.8%), tiem nang buoi chieu >=13h=52997
+  (c) HOT_WATER_BOOST (350 K): 11 lan kich hoat, 83 buoc, Gas=772.1 kWh (42.3% tong gas), RewardLoss=1.732 (17.7%), Tank standing loss=118.9 kWh
+  (d) Tiem nang Night Flush (T_out < T_mass - 2K): 1336 buoc truoc 10 ngay lam mat cao (delta_T TB=9.27 K); tong off-hours thoa dieu kien=4828 buoc
+
+================================================================================================
